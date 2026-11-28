@@ -1,5 +1,13 @@
 {
   "outputDirectory": "public",
   "buildCommand": "",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.killaibill.com" }],
+      "destination": "https://killaibill.com/$1",
+      "permanent": true
+    }
+  ]
 }
