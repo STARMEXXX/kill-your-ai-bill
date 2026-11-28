@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0E1013"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#8E9CFF"/>
+  <g transform="translate(80 72) scale(1.25)">
+    <rect width="64" height="64" rx="14" fill="#15181C" stroke="#33383F"/>
+    <path d="M32 9v46" stroke="#ECEEF0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M43.5 21.5C41 18 37 16 32 16c-6.6 0-11 3.4-11 8.6 0 11.2 23 6.2 23 17.2 0 5.4-4.8 8.7-12 8.7-5.2 0-9.6-2-12.2-5.6" stroke="#ECEEF0" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M12.5 51.5 51.5 12.5" stroke="#15181C" stroke-width="13" stroke-linecap="round"/>
+    <path d="M12.5 51.5 51.5 12.5" stroke="#F2585B" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="182" y="124" font-family="Helvetica Neue, Helvetica, Arial" font-size="34" font-weight="700" fill="#ECEEF0">killaibill<tspan fill="#8D939B" font-weight="500">.com</tspan></text>
+  <text x="80" y="232" font-family="Menlo, monospace" font-size="22" letter-spacing="4" fill="#C7CBD1">AI SUBSCRIPTIONS · 49 GUIDES · LOCAL LLM · PROMPTS</text>
+  <text x="76" y="330" font-family="Georgia, Times New Roman, serif" font-size="80" letter-spacing="-2" fill="#ECEEF0">Every AI subscription</text>
+  <text x="76" y="418" font-family="Georgia, Times New Roman, serif" font-size="80" letter-spacing="-2" fill="#ECEEF0">you can stop paying for</text>
+  <g font-family="Helvetica Neue, Helvetica, Arial" font-weight="700" font-size="54">
+    <text x="80" y="540" fill="#8D939B">$1,073/mo</text>
+    <rect x="76" y="516" width="276" height="7" rx="3" fill="#F2585B" transform="rotate(-4 214 520)"/>
+    <text x="380" y="540" fill="#8D939B">→</text>
+    <text x="450" y="540" fill="#5FD49A">$42/mo</text>
+  </g>
+  <rect x="854" y="494" width="266" height="62" rx="31" fill="#8E9CFF"/>
+  <text x="987" y="535" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial" font-size="24" font-weight="600" fill="#0B0D14">Open the guides →</text>
+</svg>

@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://kill-your-ai-bill.vercel.app"><img src="docs/banner.svg" alt="Kill Your AI Bill: every AI subscription you can stop paying for. $1,073/mo down to $42/mo." width="100%"></a>
+<a href="https://killaibill.com"><img src="docs/banner.svg" alt="Kill Your AI Bill: every AI subscription you can stop paying for. $1,073/mo down to $42/mo." width="100%"></a>
 
 <br>
 
-<a href="https://kill-your-ai-bill.vercel.app"><img src="https://img.shields.io/badge/live_site-kill--your--ai--bill.vercel.app-8E9CFF?style=for-the-badge&labelColor=15181C" alt="Live site"></a>
+<a href="https://killaibill.com"><img src="https://img.shields.io/badge/live_site-killaibill.com-8E9CFF?style=for-the-badge&labelColor=15181C" alt="Live site"></a>
 <a href="https://x.com/starmexxx"><img src="https://img.shields.io/badge/follow-@starmexxx-ECEEF0?style=for-the-badge&logo=x&logoColor=ECEEF0&labelColor=15181C" alt="Follow on X"></a>
 
 <img src="https://img.shields.io/badge/guides-49-5FD49A?style=flat-square&labelColor=15181C" alt="49 guides">
@@ -16,7 +16,7 @@
 
 <br><br>
 
-**[Open the site](https://kill-your-ai-bill.vercel.app)** ·
+**[Open the site](https://killaibill.com)** ·
 [What it kills](#-what-it-kills) ·
 [Hardware](#-hardware) ·
 [Quickstart](#-quickstart) ·
@@ -39,12 +39,12 @@ Every card on the site opens a full guide. This README is the short version.
 
 <table>
 <tr>
-<td width="50%"><a href="https://kill-your-ai-bill.vercel.app"><img src="docs/screens/home.jpg" alt="Home page with hero, total bill and biggest cuts strip"></a><br><sub><b>Home.</b> Total bill, biggest cuts, filters and search.</sub></td>
-<td width="50%"><a href="https://kill-your-ai-bill.vercel.app"><img src="docs/screens/cards.jpg" alt="Cards grid with save badges, Worth it if and Know this"></a><br><sub><b>Cards.</b> Saving badge, who it suits, the catch.</sub></td>
+<td width="50%"><a href="https://killaibill.com"><img src="docs/screens/home.jpg" alt="Home page with hero, total bill and biggest cuts strip"></a><br><sub><b>Home.</b> Total bill, biggest cuts, filters and search.</sub></td>
+<td width="50%"><a href="https://killaibill.com"><img src="docs/screens/cards.jpg" alt="Cards grid with save badges, Worth it if and Know this"></a><br><sub><b>Cards.</b> Saving badge, who it suits, the catch.</sub></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://kill-your-ai-bill.vercel.app/#claude-max"><img src="docs/screens/guide.jpg" alt="Full guide for replacing Claude Max with Kimi or GLM"></a><br><sub><b>Full guide.</b> Stats, commands, links. Every card has one.</sub></td>
-<td width="50%"><a href="https://kill-your-ai-bill.vercel.app/#calculator"><img src="docs/screens/calculator.jpg" alt="Interactive bill calculator"></a><br><sub><b>Calculator.</b> Tick what you pay, see payback.</sub></td>
+<td width="50%"><a href="https://killaibill.com/#claude-max"><img src="docs/screens/guide.jpg" alt="Full guide for replacing Claude Max with Kimi or GLM"></a><br><sub><b>Full guide.</b> Stats, commands, links. Every card has one.</sub></td>
+<td width="50%"><a href="https://killaibill.com/#calculator"><img src="docs/screens/calculator.jpg" alt="Interactive bill calculator"></a><br><sub><b>Calculator.</b> Tick what you pay, see payback.</sub></td>
 </tr>
 </table>
 
@@ -58,17 +58,17 @@ Every card on the site opens a full guide. This README is the short version.
 
 | Subscription | Now | After | Replacement | Setup | Guide |
 |---|--:|--:|---|:-:|:-:|
-| **Google AI Ultra** | $250 | ≈ $3 | Gemini API (free tier + pay per use) | 10 min | [open](https://kill-your-ai-bill.vercel.app/#google-ultra) |
-| **ChatGPT Pro** | $200 | ≈ $5 | gpt-oss-120b on a 128 GB box + Open WebUI | 30 min | [open](https://kill-your-ai-bill.vercel.app/#chatgpt-pro) |
-| **Cursor Ultra** | $200 | ≈ $10 | Cline / OpenCode on Kimi, GLM or Qwen3-Coder | 20 min | [open](https://kill-your-ai-bill.vercel.app/#cursor) |
-| **Claude Max 20×** | $200 | $19 | Kimi K2 or GLM inside Claude Code | 5 min | [open](https://kill-your-ai-bill.vercel.app/#claude-max) |
-| **Midjourney Pro** | $60 | ≈ $2 | FLUX / Qwen-Image in ComfyUI | 40 min | [open](https://kill-your-ai-bill.vercel.app/#midjourney) |
-| **GitHub Copilot Pro+** | $39 | $0 | Continue + local Qwen2.5-Coder autocomplete | 10 min | [open](https://kill-your-ai-bill.vercel.app/#copilot) |
-| **Runway Pro** | $35 | ≈ $3 | Wan 2.2 video in ComfyUI | 60 min | [open](https://kill-your-ai-bill.vercel.app/#video) |
-| **Grammarly Pro** | $30 | $0 | Local 8B model + proofreading prompt | 5 min | [open](https://kill-your-ai-bill.vercel.app/#grammarly) |
-| **ElevenLabs Creator** | $22 | $0 | Kokoro-82M, Chatterbox | 20 min | [open](https://kill-your-ai-bill.vercel.app/#elevenlabs) |
-| **Perplexity Pro** | $20 | $0 | Perplexica + SearXNG | 25 min | [open](https://kill-your-ai-bill.vercel.app/#perplexity) |
-| **Otter.ai Pro** | $17 | $0 | whisper.cpp + meeting-notes prompt | 10 min | [open](https://kill-your-ai-bill.vercel.app/#otter) |
+| **Google AI Ultra** | $250 | ≈ $3 | Gemini API (free tier + pay per use) | 10 min | [open](https://killaibill.com/#google-ultra) |
+| **ChatGPT Pro** | $200 | ≈ $5 | gpt-oss-120b on a 128 GB box + Open WebUI | 30 min | [open](https://killaibill.com/#chatgpt-pro) |
+| **Cursor Ultra** | $200 | ≈ $10 | Cline / OpenCode on Kimi, GLM or Qwen3-Coder | 20 min | [open](https://killaibill.com/#cursor) |
+| **Claude Max 20×** | $200 | $19 | Kimi K2 or GLM inside Claude Code | 5 min | [open](https://killaibill.com/#claude-max) |
+| **Midjourney Pro** | $60 | ≈ $2 | FLUX / Qwen-Image in ComfyUI | 40 min | [open](https://killaibill.com/#midjourney) |
+| **GitHub Copilot Pro+** | $39 | $0 | Continue + local Qwen2.5-Coder autocomplete | 10 min | [open](https://killaibill.com/#copilot) |
+| **Runway Pro** | $35 | ≈ $3 | Wan 2.2 video in ComfyUI | 60 min | [open](https://killaibill.com/#video) |
+| **Grammarly Pro** | $30 | $0 | Local 8B model + proofreading prompt | 5 min | [open](https://killaibill.com/#grammarly) |
+| **ElevenLabs Creator** | $22 | $0 | Kokoro-82M, Chatterbox | 20 min | [open](https://killaibill.com/#elevenlabs) |
+| **Perplexity Pro** | $20 | $0 | Perplexica + SearXNG | 25 min | [open](https://killaibill.com/#perplexity) |
+| **Otter.ai Pro** | $17 | $0 | whisper.cpp + meeting-notes prompt | 10 min | [open](https://killaibill.com/#otter) |
 | **Total** | **$1,073** | **≈ $42** | | | |
 
 > [!NOTE]
@@ -138,7 +138,7 @@ tokens/s    ≈ 0.5 × bandwidth (GB/s) ÷ (active params (B) × bits ÷ 8 + 1.5
 
 MoE models need memory for **all** experts but only read the **active** ones per token. That's why a 120B MoE runs faster than a 70B dense model.
 
-The site has a live estimator: [kill-your-ai-bill.vercel.app/#fit](https://kill-your-ai-bill.vercel.app/#fit)
+The site has a live estimator: [killaibill.com/#fit](https://killaibill.com/#fit)
 
 </details>
 
@@ -293,13 +293,13 @@ Task:
 
 | Prompt | Replaces | On the site |
 |---|---|:-:|
-| Local coding agent | Cursor / Claude Max habits | [open](https://kill-your-ai-bill.vercel.app/#prompt-coder) |
-| Research with citations | Perplexity Pro | [open](https://kill-your-ai-bill.vercel.app/#prompt-research) |
-| Proofreading | Grammarly | [open](https://kill-your-ai-bill.vercel.app/#prompt-proof) |
-| Router: local vs frontier | Paying frontier prices for easy tasks | [open](https://kill-your-ai-bill.vercel.app/#prompt-router) |
-| Meeting notes | Otter summaries | [open](https://kill-your-ai-bill.vercel.app/#prompt-notes) |
-| Image prompt formula | Midjourney | [open](https://kill-your-ai-bill.vercel.app/#prompt-image) |
-| 7 rules for small models | Bad local results | [open](https://kill-your-ai-bill.vercel.app/#prompt-small) |
+| Local coding agent | Cursor / Claude Max habits | [open](https://killaibill.com/#prompt-coder) |
+| Research with citations | Perplexity Pro | [open](https://killaibill.com/#prompt-research) |
+| Proofreading | Grammarly | [open](https://killaibill.com/#prompt-proof) |
+| Router: local vs frontier | Paying frontier prices for easy tasks | [open](https://killaibill.com/#prompt-router) |
+| Meeting notes | Otter summaries | [open](https://killaibill.com/#prompt-notes) |
+| Image prompt formula | Midjourney | [open](https://killaibill.com/#prompt-image) |
+| 7 rules for small models | Bad local results | [open](https://killaibill.com/#prompt-small) |
 
 <br>
 
@@ -345,14 +345,14 @@ The site is built from 8 long reads on X, **13.5M+ views** in total.
 
 | Date | Article | Views | Guide |
 |---|---|--:|:-:|
-| May 25 | [How I went from $200/month to $2. One NVIDIA box](https://x.com/starmexxx/status/2058931770586767457) | **4.3M** | [DGX Spark](https://kill-your-ai-bill.vercel.app/#dgx) |
-| Jun 2 | [How I went from $200/month to $3. One Apple box](https://x.com/starmexxx/status/2061671111847280814) | **3M** | [Mac mini](https://kill-your-ai-bill.vercel.app/#macmini) |
-| Jun 13 | [GMKtec EVO-X2 runs a 235B model](https://x.com/starmexxx/status/2065859150140072261) | 1.6M | [EVO-X2](https://kill-your-ai-bill.vercel.app/#evox2) |
-| Jun 16 | [One used GPU from eBay. My $200/month AI bill is gone](https://x.com/starmexxx/status/2066774915710112064) | 1.4M | [RTX 3090](https://kill-your-ai-bill.vercel.app/#gpu3090) |
-| Jun 21 | [Miners farm AI tokens for near-free](https://x.com/starmexxx/status/2068704676199997759) | 1.1M | [Miners](https://kill-your-ai-bill.vercel.app/#miners) |
-| Jun 26 | [Every device that kills your $200/month AI bill](https://x.com/starmexxx/status/2070482661110321540) | 1.3M | [Devices](https://kill-your-ai-bill.vercel.app/#devices) |
-| Aug 1 | From prompt engineering to graph engineering | 371K | [Graph map](https://kill-your-ai-bill.vercel.app/#layers) |
-| Aug 21 | Every way to kill your $439/month AI bill with $19 of Kimi | 432K | [Kimi](https://kill-your-ai-bill.vercel.app/#kimi) |
+| May 25 | [How I went from $200/month to $2. One NVIDIA box](https://x.com/starmexxx/status/2058931770586767457) | **4.3M** | [DGX Spark](https://killaibill.com/#dgx) |
+| Jun 2 | [How I went from $200/month to $3. One Apple box](https://x.com/starmexxx/status/2061671111847280814) | **3M** | [Mac mini](https://killaibill.com/#macmini) |
+| Jun 13 | [GMKtec EVO-X2 runs a 235B model](https://x.com/starmexxx/status/2065859150140072261) | 1.6M | [EVO-X2](https://killaibill.com/#evox2) |
+| Jun 16 | [One used GPU from eBay. My $200/month AI bill is gone](https://x.com/starmexxx/status/2066774915710112064) | 1.4M | [RTX 3090](https://killaibill.com/#gpu3090) |
+| Jun 21 | [Miners farm AI tokens for near-free](https://x.com/starmexxx/status/2068704676199997759) | 1.1M | [Miners](https://killaibill.com/#miners) |
+| Jun 26 | [Every device that kills your $200/month AI bill](https://x.com/starmexxx/status/2070482661110321540) | 1.3M | [Devices](https://killaibill.com/#devices) |
+| Aug 1 | From prompt engineering to graph engineering | 371K | [Graph map](https://killaibill.com/#layers) |
+| Aug 21 | Every way to kill your $439/month AI bill with $19 of Kimi | 432K | [Kimi](https://killaibill.com/#kimi) |
 
 <br>
 
@@ -412,7 +412,7 @@ Block types: `p`, `h`, `ul`, `ol`, `note`, `stats`, `table`, `code`, `prompt`, `
 **Rebuild and ship:**
 
 ```bash
-SITE_URL=https://kill-your-ai-bill.vercel.app node scripts/build.mjs
+SITE_URL=https://killaibill.com node scripts/build.mjs
 node scripts/readme-assets.mjs
 git commit -am "Add Suno card" && git push      # Vercel deploys on push
 ```
@@ -427,7 +427,7 @@ git commit -am "Add Suno card" && git push      # Vercel deploys on push
 
 **Stop paying $200 tiers for $20 work.**
 
-[Open the site](https://kill-your-ai-bill.vercel.app) · [Follow @starmexxx](https://x.com/starmexxx)
+[Open the site](https://killaibill.com) · [Follow @starmexxx](https://x.com/starmexxx)
 
 <sub>Prices, limits and model ids change often. Everything here is a ballpark; check the source before you buy or cancel.</sub>
 

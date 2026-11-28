@@ -47,7 +47,7 @@ const counts = CARDS.reduce((m, c) => (m[c.cat] = (m[c.cat] || 0) + 1, m), {});
   write("banner.svg", frame(1280, 510, `
 <rect x="0" y="0" width="1280" height="6" rx="3" fill="${C.accent}"/>
 ${LOGO(64, 52, 0.9)}
-<text x="134" y="94" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.fg}">killbill<tspan fill="${C.muted}" font-weight="500">.ai</tspan></text>
+<text x="134" y="94" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.fg}">killaibill<tspan fill="${C.muted}" font-weight="500">.com</tspan></text>
 <text x="64" y="160" font-family="${MONO}" font-size="16" letter-spacing="3.5" fill="${C.soft}">AI SUBSCRIPTIONS · LOCAL LLM · PROMPTS · HARDWARE</text>
 <text x="60" y="232" font-family="${SERIF}" font-size="66" letter-spacing="-1.5" fill="${C.fg}">Every AI subscription</text>
 <text x="60" y="304" font-family="${SERIF}" font-size="66" letter-spacing="-1.5" fill="${C.fg}">you can stop paying for</text>
