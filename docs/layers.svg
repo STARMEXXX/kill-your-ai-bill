@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" fill="none">
+<rect width="1280" height="540" rx="20" fill="#0E1013"/><rect x=".5" y=".5" width="1279" height="539" rx="19.5" stroke="#23272D"/>
+
+<text x="64" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="#8D939B">THE 5-LAYER MAP</text>
+<text x="64" y="100" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#ECEEF0">From prompt engineering to graph engineering</text>
+<rect x="168" y="140" width="672" height="62" rx="12" fill="#15181C" stroke="#33383F"/>
+<text x="196" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#8D939B">L1</text>
+<text x="244" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ECEEF0">Prompt</text>
+<text x="374" y="179" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C7CBD1">Wording, examples, output format</text>
+<text x="816" y="179" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8D939B">System prompts · few-shot</text>
+<rect x="142" y="214" width="724" height="62" rx="12" fill="#15181C" stroke="#33383F"/>
+<text x="170" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#8D939B">L2</text>
+<text x="218" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ECEEF0">Context</text>
+<text x="348" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C7CBD1">What the model sees, and when</text>
+<text x="842" y="253" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8D939B">RAG · summaries · caching</text>
+<rect x="116" y="288" width="776" height="62" rx="12" fill="#15181C" stroke="#33383F"/>
+<text x="144" y="327" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#8D939B">L3</text>
+<text x="192" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ECEEF0">Tools</text>
+<text x="322" y="327" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C7CBD1">What the model can do</text>
+<text x="868" y="327" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8D939B">Function calling · MCP</text>
+<rect x="90" y="362" width="828" height="62" rx="12" fill="#15181C" stroke="#33383F"/>
+<text x="118" y="401" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#8D939B">L4</text>
+<text x="166" y="402" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#ECEEF0">Agents</text>
+<text x="296" y="401" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#C7CBD1">Loops: plan, act, check, retry</text>
+<text x="894" y="401" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#8D939B">Claude Code · Aider · OpenCode</text>
+<rect x="64" y="436" width="880" height="62" rx="12" fill="#8E9CFF" stroke="#8E9CFF"/>
+<text x="92" y="475" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#0B0D14">L5</text>
+<text x="140" y="476" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0B0D14">Graph</text>
+<text x="270" y="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1C2040">Steps and models as a state machine</text>
+<text x="920" y="475" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1C2040">LangGraph · GraphRAG</text>
+<g transform="translate(990 140)">
+<rect width="226" height="358" rx="14" fill="#15181C" stroke="#23272D"/>
+<path d="M40 320 V50" stroke="#5FD49A" stroke-width="3" stroke-linecap="round"/><path d="M30 64 40 48 50 64" stroke="#5FD49A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#ECEEF0">Leverage</text>
+<text x="64" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C7CBD1">and savings</text>
+<text x="64" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C7CBD1">Each graph node</text>
+<text x="64" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C7CBD1">picks its own model.</text>
+<text x="64" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C7CBD1">Cheap steps run</text>
+<text x="64" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#5FD49A">locally, for free.</text>
+<text x="64" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C7CBD1">Only the hard step</text>
+<text x="64" y="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C7CBD1">pays for a frontier</text>
+<text x="64" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#C7CBD1">API.</text>
+</g></svg>
