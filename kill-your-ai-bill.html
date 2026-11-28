@@ -1,0 +1,1666 @@
+<title>Kill Your AI Bill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif&display=swap">
+<style>
+/* Layout: deals-page style. Promo strip, nav, serif hero + promo card, "biggest cuts" strip, filter panel, 3-column card grid. Each card opens a full guide in a side sheet. */
+:root {
+  --bg: #0E1013;
+  --top: #000000;
+  --panel: #121519;
+  --card: #15181C;
+  --inset: #1B1F24;
+  --line: #23272D;
+  --line-2: #33383F;
+  --fg: #ECEEF0;
+  --soft: #C7CBD1;
+  --muted: #8D939B;
+  --accent: #8E9CFF;
+  --on-accent: #0B0D14;
+  --red: #F2585B;
+  --green: #5FD49A;
+  --promo-bg: #ECEDEF;
+  --promo-fg: #111317;
+  --code-bg: #0A0C0E;
+  --code-fg: #DADDE2;
+  --code-str: #F0B56E;
+  --code-com: #626973;
+  --serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+  --sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F5F5F3; --top: #111317; --panel: #FFFFFF; --card: #FFFFFF; --inset: #F1F2F0; --line: #E2E3E0; --line-2: #CFD1CD;
+    --fg: #111317; --soft: #2F3338; --muted: #62676E; --accent: #4E5BDB; --on-accent: #FFFFFF; --red: #D13A3D; --green: #12824F;
+    --promo-bg: #15181C; --promo-fg: #ECEEF0;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F5F5F3; --top: #111317; --panel: #FFFFFF; --card: #FFFFFF; --inset: #F1F2F0; --line: #E2E3E0; --line-2: #CFD1CD;
+  --fg: #111317; --soft: #2F3338; --muted: #62676E; --accent: #4E5BDB; --on-accent: #FFFFFF; --red: #D13A3D; --green: #12824F;
+  --promo-bg: #15181C; --promo-fg: #ECEEF0;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; margin: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--top); }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.mono { font-family: var(--mono); }
+svg { display: block; }
+
+/* top promo strip */
+.topbar { background: var(--top); color: #fff; padding-block: 10px; }
+.topbar .wrap { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+.topbar .ic { width: 22px; height: 22px; border-radius: 5px; background: #8E9CFF; display: grid; place-items: center; color: #0B0D14; }
+.topbar .t-link { background: none; border: 0; padding: 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pill-w { background: #fff; color: #0B0D14; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: 13.5px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; text-decoration: none; }
+
+/* nav */
+.nav { border-bottom: 1px solid var(--line); padding-block: 14px; }
+.nav .wrap { display: flex; align-items: center; gap: 28px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 20px; letter-spacing: -.01em; text-decoration: none; background: none; border: 0; cursor: pointer; padding: 0; }
+.logo .mk { width: 34px; height: 34px; flex: none; }
+.logo span.dim { color: var(--muted); font-weight: 500; }
+.nav-links { display: flex; gap: 26px; }
+.nav-links button { background: none; border: 0; padding: 0; cursor: pointer; font-size: 15px; color: var(--soft); }
+.nav-links button:hover { color: var(--fg); }
+.nav-right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.theme-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); cursor: pointer; display: grid; place-items: center; }
+.btn { border-radius: 999px; padding: 10px 18px; font-weight: 500; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.btn-w { background: var(--fg); color: var(--bg); }
+.btn-a { background: var(--accent); color: var(--on-accent); }
+.btn-o { background: transparent; border-color: var(--line-2); color: var(--fg); }
+.btn:hover { filter: brightness(1.06); }
+
+/* hero */
+.hero { padding-block: 52px 8px; }
+.eyebrow { font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 7vw, 84px); line-height: .98; letter-spacing: -.035em; margin: 18px 0 0; text-wrap: balance; }
+.hero-row { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 40px; align-items: start; margin-top: 18px; }
+.lede { font-size: 19px; line-height: 1.6; color: var(--soft); margin: 0; max-width: 62ch; }
+.hero-btns { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+.promo { background: var(--promo-bg); color: var(--promo-fg); border-radius: 16px; padding: 22px; display: grid; gap: 14px; text-align: left; border: 0; cursor: pointer; width: 100%; }
+.promo .p-ic { width: 46px; height: 46px; border-radius: 10px; background: color-mix(in srgb, var(--promo-fg) 10%, transparent); display: grid; place-items: center; }
+.promo .p-k { font: 500 11.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.promo .p-n { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.promo .p-n s { font-size: 30px; font-weight: 600; text-decoration-color: var(--red); text-decoration-thickness: 3px; opacity: .55; }
+.promo .p-n b { font-size: 30px; font-weight: 700; }
+.promo .p-t { font-size: 17px; font-weight: 600; }
+.promo .p-go { font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+
+/* strip */
+.strip-h { display: flex; align-items: center; gap: 10px; font: 500 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 40px 0 12px; }
+.strip-h i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.s-card { flex: 0 0 auto; min-width: 250px; max-width: 320px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; text-align: left; cursor: pointer; display: grid; gap: 6px; }
+.s-card:hover { border-color: var(--line-2); }
+.s-top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.s-top b { font-size: 16px; font-weight: 600; }
+.s-top span { font: 500 13px var(--mono); color: var(--red); white-space: nowrap; }
+.s-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* filters */
+.filters { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; font-size: 15px; cursor: pointer; color: var(--soft); display: inline-flex; gap: 8px; align-items: center; }
+.chip:hover { border-color: var(--line-2); color: var(--fg); }
+.chip .n { font: 13px var(--mono); color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip[aria-pressed="true"] .n { color: var(--bg); opacity: .6; }
+.f-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.search { flex: 1 1 320px; min-width: 0; position: relative; }
+.search svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.search input { width: 100%; background: var(--inset); border: 1px solid var(--line); border-radius: 999px; padding: 14px 18px 14px 48px; font-size: 16px; color: var(--fg); }
+.search input::placeholder { color: var(--muted); }
+.toggle { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0 18px; font-size: 15px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; color: var(--soft); min-height: 50px; }
+.toggle[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.toggle .n { font: 13px var(--mono); opacity: .6; }
+.sort { position: relative; }
+.sort select { appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0 44px 0 20px; min-height: 50px; font-size: 15px; color: var(--fg); cursor: pointer; }
+.sort svg { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--soft); }
+.showing { font: 14px var(--mono); color: var(--soft); margin: 26px 0 14px; }
+
+/* grid + cards */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; cursor: pointer; transition: border-color .15s; }
+.card:hover { border-color: var(--line-2); }
+.c-head { display: flex; gap: 16px; align-items: center; }
+.badge { flex: none; min-width: 78px; height: 78px; padding: 0 10px; border-radius: 10px; background: var(--inset); display: grid; place-content: center; text-align: left; }
+.badge small { font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.badge b { font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.c-name { min-width: 0; }
+.c-name h3 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.c-name span { font: 14px var(--mono); color: var(--muted); }
+.card h4 { margin: 4px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -.005em; line-height: 1.3; text-wrap: balance; }
+.card p { margin: 0; color: var(--soft); font-size: 16px; line-height: 1.55; }
+.worth b { color: var(--accent); font-weight: 600; }
+.know { background: var(--inset); border-radius: 10px; padding: 14px 16px; color: var(--soft); font-size: 15.5px; }
+.know b { color: var(--fg); font-weight: 600; }
+.c-foot { font: 14px var(--mono); color: var(--muted); }
+.cta { align-self: flex-start; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 15.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+.cta:hover { filter: brightness(1.08); }
+.empty { grid-column: 1 / -1; text-align: center; padding: 60px 0; color: var(--muted); font-family: var(--mono); }
+
+/* sheet */
+dialog.sheet { padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--bg); color: var(--fg); width: min(860px, 100vw); max-width: 100vw; height: 100%; max-height: 100%; margin: 0 0 0 auto; }
+dialog.sheet::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+dialog.sheet[open] { animation: slide .26s cubic-bezier(.2,.8,.2,1); }
+@keyframes slide { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sh-head { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: calc(14px + env(safe-area-inset-top, 0px)) 28px 14px; display: flex; align-items: center; gap: 14px; }
+.sh-head .c-head { margin-right: auto; min-width: 0; }
+.sh-head .badge { min-width: 58px; height: 58px; }
+.sh-head .badge b { font-size: 18px; }
+.sh-head .c-name h3 { font-size: 18px; }
+.close { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; font-size: 14px; color: var(--soft); }
+.close:hover { color: var(--fg); border-color: var(--line-2); }
+.sh-body { padding: 28px 28px 90px; display: grid; gap: 18px; }
+.sh-body > * { min-width: 0; }
+.sh-title { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 5vw, 54px); line-height: 1; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+.sh-lede { font-size: 18px; color: var(--soft); margin: -4px 0 0; max-width: 62ch; }
+.sh-body h5 { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 16px 0 -4px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sh-body p { margin: 0; max-width: 68ch; color: var(--soft); font-size: 16px; line-height: 1.6; }
+.sh-body p b, .sh-body li b { color: var(--fg); font-weight: 600; }
+.sh-body ul, .sh-body ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 68ch; color: var(--soft); font-size: 16px; }
+.sh-body li::marker { color: var(--muted); }
+code.i { font: 14px var(--mono); background: var(--inset); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; color: var(--fg); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stats div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stats .k { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.stats .v { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 580px; }
+.tbl th { text-align: left; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--soft); font-variant-numeric: tabular-nums; }
+.tbl td:first-child { color: var(--fg); font-weight: 600; }
+.tbl tr:last-child td { border-bottom: 0; }
+.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.code-h { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 16px; border-bottom: 1px solid #ffffff12; font: 12px var(--mono); color: var(--code-com); letter-spacing: .06em; text-transform: uppercase; }
+.code-h.prompt { color: #8E9CFF; }
+.copy { background: transparent; border: 1px solid #ffffff24; color: var(--code-fg); border-radius: 999px; padding: 4px 12px; font: 12px var(--mono); cursor: pointer; }
+.copy:hover { border-color: #ffffff60; }
+.code pre { margin: 0; padding: 16px; overflow-x: auto; font: 13px/1.65 var(--mono); color: var(--code-fg); }
+.code pre.wrap-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.code .s { color: var(--code-str); }
+.code .c { color: var(--code-com); font-style: italic; }
+.links { display: grid; gap: 8px; }
+.links a { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; background: var(--card); }
+.links a:hover { border-color: var(--line-2); }
+.links .lk { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 9px; }
+.links .lt b { display: block; font-size: 15px; font-weight: 600; }
+.links .lt span { display: block; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+.links .la { color: var(--accent); }
+.related { display: flex; flex-wrap: wrap; gap: 8px; }
+.related button { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; cursor: pointer; font-size: 14.5px; color: var(--soft); }
+.related button:hover { border-color: var(--fg); color: var(--fg); }
+
+/* widgets inside sheets */
+.w { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; }
+.w-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.w-col { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.w-k { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.check { display: flex; align-items: center; gap: 10px; font-size: 14.5px; cursor: pointer; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--inset); }
+.check input { accent-color: var(--accent); margin: 0; }
+.check span:last-child { margin-left: auto; font: 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.field { width: 100%; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; color: var(--fg); }
+.outs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.outs div { background: var(--inset); border-radius: 12px; padding: 14px; min-width: 0; }
+.outs .v { font-size: 26px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; margin-top: 4px; overflow-wrap: anywhere; }
+.v.red { color: var(--red); } .v.green { color: var(--green); }
+.meter { height: 8px; border-radius: 999px; background: var(--inset); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--green); transition: width .3s; }
+.meter i.bad { background: var(--red); }
+.fine { font-size: 13px; color: var(--muted); margin: 0; }
+
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-block: 24px 48px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 13px var(--mono); color: var(--muted); }
+
+@media (max-width: 1080px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-row { grid-template-columns: 1fr; }
+  .promo { max-width: 520px; }
+}
+@media (max-width: 760px) {
+  .nav-links { display: none; }
+  .nav .btn-w { display: none; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 34px 4px; }
+  .lede { font-size: 17px; }
+  .w-cols { grid-template-columns: 1fr; }
+  .outs { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  dialog.sheet { width: 100vw; border-left: 0; }
+  .sh-head { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .sh-body { padding: 22px max(16px, env(safe-area-inset-right, 0px)) 72px max(16px, env(safe-area-inset-left, 0px)); }
+  .sort, .sort select, .toggle { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="topbar gut">
+  <div class="wrap">
+    <span class="ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 4h16v16H4z"/><path d="M8 4v16"/></svg></span>
+    <button type="button" class="t-link" data-open="layers">New: the 5-layer graph engineering map</button>
+    <button type="button" class="pill-w" data-open="layers">Read it <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<header class="nav gut">
+  <div class="wrap">
+    <button type="button" class="logo" data-reset aria-label="Kill Your AI Bill, show all"><svg class="mk" width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0E1013"/><rect x=".5" y=".5" width="63" height="63" rx="13.5" stroke="#33383F"/><path d="M32 9v46" stroke="#ECEEF0" stroke-width="5" stroke-linecap="round"/><path d="M43.5 21.5C41 18 37 16 32 16c-6.6 0-11 3.4-11 8.6 0 11.2 23 6.2 23 17.2 0 5.4-4.8 8.7-12 8.7-5.2 0-9.6-2-12.2-5.6" stroke="#ECEEF0" stroke-width="6" stroke-linecap="round"/><path d="M12.5 51.5 51.5 12.5" stroke="#0E1013" stroke-width="13" stroke-linecap="round"/><path d="M12.5 51.5 51.5 12.5" stroke="#F2585B" stroke-width="6" stroke-linecap="round"/></svg><span>killbill<span class="dim">.ai</span></span></button>
+    <nav class="nav-links" aria-label="Sections">
+      <button type="button" data-cat-go="subs">Subscriptions</button>
+      <button type="button" data-cat-go="local">Local LLM</button>
+      <button type="button" data-cat-go="prompts">Prompts</button>
+      <button type="button" data-cat-go="hardware">Hardware</button>
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="theme-btn" id="theme" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+      <a class="btn btn-w" href="https://x.com/starmexxx" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>Follow @starmexxx</a>
+      <button type="button" class="btn btn-a" data-open="start">Start here</button>
+    </div>
+  </div>
+</header>
+
+<main class="gut">
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow" id="eyebrow">AI subscriptions · replacements · updated 28 November 2026</div>
+      <h1>Every AI subscription you can stop paying for</h1>
+      <div class="hero-row">
+        <div>
+          <p class="lede">ChatGPT Pro, Claude Max, Cursor, Midjourney, Perplexity, ElevenLabs and more, each with the cheaper replacement, the local model that does the job, the hardware it needs and the exact commands and prompts. Open any card for the full guide.</p>
+          <div class="hero-btns">
+            <a class="btn btn-w" href="https://x.com/starmexxx" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>Follow on X</a>
+            <button type="button" class="btn btn-o" data-open="articles">Read the 8 articles</button>
+          </div>
+        </div>
+        <button type="button" class="promo" data-open="calculator">
+          <span class="p-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg></span>
+          <span class="p-k">All subscriptions on this page</span>
+          <span class="p-n"><s id="p-now">$0/mo</s><b id="p-after">$0/mo</b></span>
+          <span class="p-t">Work out your own bill and payback.</span>
+          <span class="p-go">Open calculator <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="strip-h"><i></i>Biggest cuts</div>
+    <div class="strip" id="strip"></div>
+
+    <section class="filters" aria-label="Filter cards">
+      <div class="chips" id="chips"></div>
+      <div class="f-row">
+        <label class="search" for="q">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search: Claude Max, Ollama, 3090, prompt, Flux, Whisper…" autocomplete="off">
+        </label>
+        <button type="button" class="toggle" id="hascode" aria-pressed="false">Has code <span class="n" id="hascode-n"></span></button>
+        <label class="sort" for="sort">
+          <select id="sort" aria-label="Sort cards">
+            <option value="best">Best picks first</option>
+            <option value="save">Biggest saving</option>
+            <option value="fast">Quickest setup</option>
+            <option value="az">A to Z</option>
+          </select>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+    </section>
+
+    <div class="showing" id="showing"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer class="gut">
+  <div class="wrap">
+    <span>Prices, limits and model ids change often. Numbers are ballparks. Check the source link before you buy or cancel.</span>
+    <span>@starmexxx</span>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sh-title">
+  <div class="sh-head" id="sh-head"></div>
+  <div class="sh-body" id="sh-body"></div>
+</dialog>
+
+<script>
+const CATS = {
+  subs: "Subscriptions",
+  local: "Local LLM",
+  prompts: "Prompts",
+  hardware: "Hardware",
+  api: "Cheap APIs",
+  tools: "Agents & tools",
+  workflow: "Workflow & money"
+};
+const GH = (repo, note) => ["GitHub", repo, "https://github.com/" + repo, note];
+
+/*
+  Card fields:
+  id, cat, name, kind (mono label), badge [small, big] (subs cards compute it), now/after ($/mo, subs only),
+  headline, desc, detail, worth, know, foot, mins (setup minutes, for sorting), body (sheet blocks), rel
+*/
+const CARDS = [
+/* ================= SUBSCRIPTIONS ================= */
+{
+  id: "chatgpt-pro", cat: "subs", name: "ChatGPT Pro", kind: "OpenAI · $200/mo",
+  now: 200, after: 5, mins: 30,
+  headline: "$200/mo → about $5/mo with a local model",
+  desc: "gpt-oss-120b is OpenAI's own open-weights model. It runs on a 128 GB box at home and handles most daily chat, writing and code questions.",
+  detail: "Running cost is electricity, about $2–5 a month. Keep ChatGPT Plus ($20) only if you need the newest features.",
+  worth: "You use Pro for volume (many chats a day), not for the single hardest problems.",
+  know: "You need the hardware first: about $2,000 for a 128 GB Ryzen AI Max+ box. Payback against Pro is under a year.",
+  foot: "Setup: 30 min · Needs: 128 GB box or 64 GB Mac",
+  body: [
+    {t:"p", x:"Most of what people do on ChatGPT Pro (long chats, drafting, explaining code, summarising) is well within reach of open models in 2026. The $200 tier mostly buys higher limits. A local model has no limits at all."},
+    {t:"stats", items:[["Before","$200/mo"],["After","≈ $5/mo"],["Saved / year","≈ $2,340"],["Hardware","≈ $2,000 once"]]},
+    {t:"h", x:"Which model replaces it"},
+    {t:"table", head:["Your machine","Model","Feels like"], rows:[
+      ["128 GB (Ryzen AI Max+, DGX Spark, Mac 128 GB)","gpt-oss-120b","Strong general model, fast because only 5.1B params are active"],
+      ["64 GB Mac","Qwen3-30B-A3B or gpt-oss-20b","Fast, good for daily chat"],
+      ["24 GB GPU (RTX 3090)","Qwen3-30B-A3B Q4","Very fast, good all-rounder"],
+      ["16 GB laptop","gpt-oss-20b","Surprisingly capable, runs in 16 GB"]
+    ]},
+    {t:"h", x:"Setup in three commands"},
+    {t:"code", lang:"bash", x:`curl -fsSL https://ollama.com/install.sh | sh      # macOS: download the app from ollama.com
+ollama pull gpt-oss:120b                          # or gpt-oss:20b on 16-32 GB machines
+docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway \\
+  -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main
+# open http://localhost:3000 and you have your own ChatGPT`},
+    {t:"h", x:"Get ChatGPT features back"},
+    {t:"ul", items:[
+      "**Web search**: Open WebUI has a web search setting; point it at SearXNG or a search API.",
+      "**File chat**: drag PDFs into Open WebUI; it does retrieval for you.",
+      "**Voice**: Open WebUI supports local Whisper for speech in and a local TTS for speech out.",
+      "**Memory**: use a system prompt with facts about you, saved as a model preset."
+    ]},
+    {t:"links", items:[
+      ["HF","openai/gpt-oss-120b","https://huggingface.co/openai/gpt-oss-120b","Apache 2.0 weights"],
+      GH("open-webui/open-webui","ChatGPT-style interface"),
+      GH("ollama/ollama","Local model runner")
+    ]}
+  ],
+  rel: ["ollama","openwebui","evox2","calculator"]
+},
+{
+  id: "claude-max", cat: "subs", name: "Claude Max 20×", kind: "Anthropic · $200/mo",
+  now: 200, after: 19, mins: 5,
+  headline: "$200/mo → $19/mo: Kimi or GLM inside Claude Code",
+  desc: "Keep the Claude Code CLI you know and swap the model underneath. Moonshot (Kimi) and Z.ai (GLM) expose Anthropic-compatible endpoints.",
+  detail: "Two environment variables and you are running. No new tool to learn.",
+  worth: "You mostly use Max for coding in Claude Code and hit limits on routine work.",
+  know: "Paying per token for Claude's own API is usually more expensive than Max for heavy users. The savings come from switching model, not from switching to the API.",
+  foot: "Setup: 5 min · Needs: nothing but a key",
+  body: [
+    {t:"p", x:"Claude Code reads ~ANTHROPIC_BASE_URL~ and ~ANTHROPIC_AUTH_TOKEN~. Point them at a provider that speaks the Anthropic API and every Claude Code feature (tools, file edits, slash commands) keeps working with the other model."},
+    {t:"stats", items:[["Before","$200/mo"],["After","$19/mo"],["Saved / year","$2,172"],["Setup","5 minutes"]]},
+    {t:"h", x:"Option A · Kimi K2 (Moonshot)"},
+    {t:"code", lang:"bash", x:`export ANTHROPIC_BASE_URL=https://api.moonshot.ai/anthropic
+export ANTHROPIC_AUTH_TOKEN=sk-your-moonshot-key
+export ANTHROPIC_MODEL=kimi-k2-turbo-preview     # check the console for current model ids
+claude`},
+    {t:"h", x:"Option B · GLM coding plan (Z.ai)"},
+    {t:"code", lang:"bash", x:`export ANTHROPIC_BASE_URL=https://api.z.ai/api/anthropic
+export ANTHROPIC_AUTH_TOKEN=your-zai-key
+claude`},
+    {t:"h", x:"Make it a one-word command"},
+    {t:"code", lang:"bash", x:`# add to ~/.zshrc
+alias kclaude='ANTHROPIC_BASE_URL=https://api.moonshot.ai/anthropic ANTHROPIC_AUTH_TOKEN=$MOONSHOT_API_KEY claude'
+alias gclaude='ANTHROPIC_BASE_URL=https://api.z.ai/api/anthropic ANTHROPIC_AUTH_TOKEN=$ZAI_API_KEY claude'`},
+    {t:"note", x:"**Keep Claude Pro ($20) as a backup.** For the hardest refactors, switch back to Claude for one session. Most days you won't need to."},
+    {t:"links", items:[
+      ["Docs","Moonshot platform","https://platform.moonshot.ai","Keys, pricing, Claude Code guide"],
+      ["Site","Z.ai","https://z.ai","GLM coding plan"],
+      GH("MoonshotAI/Kimi-K2","Model card and benchmarks")
+    ]}
+  ],
+  rel: ["kimi","glm","claude-anywhere","prompt-coder"]
+},
+{
+  id: "google-ultra", cat: "subs", name: "Google AI Ultra", kind: "Google · $249.99/mo",
+  now: 250, after: 3, mins: 10,
+  headline: "$250/mo → a few dollars on the Gemini API",
+  desc: "The Gemini API has a free tier in Google AI Studio and low pay-as-you-go prices. Most people use a fraction of what Ultra includes.",
+  detail: "Use it through Open WebUI, LiteLLM or any OpenAI-compatible client.",
+  worth: "You bought Ultra for Gemini chat and long-document reading, not for the bundled extras.",
+  know: "Ultra also bundles video generation, storage and other Google extras. If you use those daily, the API won't replace them.",
+  foot: "Setup: 10 min · Needs: Google account",
+  body: [
+    {t:"p", x:"Ultra is priced for people who max out everything. The same Gemini models are available by API, with a free tier for light use and per-token billing above that."},
+    {t:"stats", items:[["Before","$249.99/mo"],["After","≈ $0–5/mo"],["Free tier","Yes, rate-limited"],["Context","Up to 1M tokens"]]},
+    {t:"code", lang:"python", x:`# pip install google-genai
+from google import genai
+client = genai.Client()   # reads GEMINI_API_KEY
+r = client.models.generate_content(model="gemini-2.5-flash", contents="Summarise this contract: ...")
+print(r.text)`},
+    {t:"note", x:"**Privacy.** Free-tier data may be used to improve Google products. Use the paid tier or a local model for private documents."},
+    {t:"links", items:[
+      ["Site","Google AI Studio","https://aistudio.google.com","Free key in one click"],
+      ["Docs","Gemini API pricing","https://ai.google.dev/pricing","Free and paid tiers"]
+    ]}
+  ],
+  rel: ["freetiers","litellm","openwebui"]
+},
+{
+  id: "cursor", cat: "subs", name: "Cursor Ultra", kind: "Anysphere · $200/mo",
+  now: 200, after: 10, mins: 20,
+  headline: "$200/mo → about $10: Cline or OpenCode on cheap models",
+  desc: "Open-source agents do the same plan, edit, run loop. Plug in Kimi, GLM or a local Qwen3-Coder and pay per use.",
+  detail: "Cline lives in VS Code (Cursor is a VS Code fork, so your settings carry over). OpenCode lives in the terminal.",
+  worth: "You pay Ultra for agent usage limits, not for Cursor's tab autocomplete.",
+  know: "Cursor's autocomplete is still excellent. Pair the agent with Continue + a local FIM model to cover it.",
+  foot: "Setup: 20 min · Needs: VS Code",
+  body: [
+    {t:"table", head:["Cursor feature","Open replacement","Model"], rows:[
+      ["Agent mode","Cline or Roo Code","Kimi K2, GLM, Qwen3-Coder"],
+      ["Tab autocomplete","Continue","Qwen2.5-Coder 1.5B/7B, local"],
+      ["Chat with codebase","Continue or Cline","Any"],
+      ["Terminal agent","OpenCode or Aider","Any"]
+    ]},
+    {t:"h", x:"OpenCode in the terminal"},
+    {t:"code", lang:"bash", x:`curl -fsSL https://opencode.ai/install | bash
+opencode          # run /models, pick a provider, paste your key`},
+    {t:"h", x:"Local autocomplete with Continue"},
+    {t:"code", lang:"bash", x:`ollama pull qwen2.5-coder:1.5b-base   # fast fill-in-the-middle model
+# Continue settings → autocomplete model → ollama / qwen2.5-coder:1.5b-base`},
+    {t:"links", items:[
+      GH("cline/cline","Agent in VS Code"),
+      GH("sst/opencode","Terminal agent"),
+      GH("continuedev/continue","Autocomplete and chat")
+    ]}
+  ],
+  rel: ["agents","copilot","prompt-coder"]
+},
+{
+  id: "copilot", cat: "subs", name: "GitHub Copilot Pro+", kind: "GitHub · $39/mo",
+  now: 39, after: 0, mins: 10,
+  headline: "$39/mo → $0: local autocomplete in your editor",
+  desc: "A 1.5B–7B coder model runs on any recent laptop and completes lines as you type, fully offline.",
+  detail: "Continue handles the editor side in VS Code and JetBrains.",
+  worth: "You mostly use Copilot for inline completions.",
+  know: "Copilot's agent and PR features have no one-click local equivalent; use Cline or Aider for those.",
+  foot: "Setup: 10 min · Needs: 8 GB RAM",
+  body: [
+    {t:"code", lang:"bash", x:`ollama pull qwen2.5-coder:1.5b-base   # laptops
+ollama pull qwen2.5-coder:7b-base     # 16 GB+ or a GPU, better suggestions`},
+    {t:"code", lang:"yaml", x:`# ~/.continue/config.yaml
+models:
+  - name: autocomplete
+    provider: ollama
+    model: qwen2.5-coder:1.5b-base
+    roles: [autocomplete]
+  - name: chat
+    provider: ollama
+    model: qwen3-coder:30b
+    roles: [chat, edit]`},
+    {t:"note", x:"**Use a base model for autocomplete**, not an instruct model. Base models are trained for fill-in-the-middle and give cleaner completions."},
+    {t:"links", items:[GH("continuedev/continue","Open-source IDE assistant"), ["Site","Ollama library","https://ollama.com/library/qwen2.5-coder","Tags and sizes"]]}
+  ],
+  rel: ["cursor","agents","ollama"]
+},
+{
+  id: "midjourney", cat: "subs", name: "Midjourney Pro", kind: "Midjourney · $60/mo",
+  now: 60, after: 2, mins: 40,
+  headline: "$60/mo → about $2 in power: FLUX and Qwen-Image locally",
+  desc: "Open image models run in ComfyUI on a 12–24 GB GPU or an Apple silicon Mac. No queue, no monthly fast-hours.",
+  detail: "On Mac, Draw Things is a one-click app. On NVIDIA, ComfyUI gives full control.",
+  worth: "You generate a lot and you are fine spending an evening on setup.",
+  know: "FLUX.1 [dev] weights are non-commercial. FLUX.1 [schnell] is Apache 2.0. Check each model's license before client work.",
+  foot: "Setup: 40 min · Needs: 12 GB+ GPU or 32 GB Mac",
+  body: [
+    {t:"table", head:["Model","License","VRAM","Good at"], rows:[
+      ["FLUX.1 [schnell]","Apache 2.0","12 GB+ (fp8)","Fast, 4 steps"],
+      ["FLUX.1 [dev]","Non-commercial","12–24 GB","Best quality of the FLUX.1 open family"],
+      ["Qwen-Image","Apache 2.0","24 GB+ or quantized","Text inside images, editing"],
+      ["SDXL","Open RAIL++","8 GB+","Huge ecosystem of styles and LoRAs"]
+    ]},
+    {t:"code", lang:"bash", x:`git clone https://github.com/comfyanonymous/ComfyUI && cd ComfyUI
+pip install -r requirements.txt
+python main.py           # open http://127.0.0.1:8188, load a FLUX workflow template`},
+    {t:"links", items:[
+      GH("comfyanonymous/ComfyUI","Node-based image pipeline"),
+      GH("black-forest-labs/flux","FLUX reference code"),
+      ["App","Draw Things","https://drawthings.ai","Native Mac and iPhone app"]
+    ]}
+  ],
+  rel: ["prompt-image","gpu3090","macmini"]
+},
+{
+  id: "perplexity", cat: "subs", name: "Perplexity Pro", kind: "Perplexity · $20/mo",
+  now: 20, after: 0, mins: 25,
+  headline: "$20/mo → $0: self-hosted answer engine",
+  desc: "Perplexica plus SearXNG gives search-then-answer with citations, using a local or free-tier model.",
+  detail: "Or turn on web search in Open WebUI and use the research prompt on this page.",
+  worth: "You want cited answers and don't need Perplexity's mobile app polish.",
+  know: "Answer quality depends on the model. A 30B local model is fine for lookups; deep research is better on a frontier API.",
+  foot: "Setup: 25 min · Needs: Docker",
+  body: [
+    {t:"code", lang:"bash", x:`git clone https://github.com/ItzCrazyKns/Perplexica && cd Perplexica
+cp sample.config.toml config.toml     # set your Ollama URL or API key
+docker compose up -d                  # open http://localhost:3000`},
+    {t:"p", x:"Perplexica bundles SearXNG, a private metasearch engine, so your queries don't go to one search company."},
+    {t:"links", items:[GH("ItzCrazyKns/Perplexica","Open-source answer engine"), GH("searxng/searxng","Private metasearch")]}
+  ],
+  rel: ["prompt-research","openwebui","privacy"]
+},
+{
+  id: "elevenlabs", cat: "subs", name: "ElevenLabs Creator", kind: "ElevenLabs · $22/mo",
+  now: 22, after: 0, mins: 20,
+  headline: "$22/mo → $0: Kokoro and Chatterbox voices",
+  desc: "Kokoro-82M is tiny and fast enough for real time on a laptop. Chatterbox clones a voice from a short sample.",
+  detail: "Both run offline, both have permissive licenses.",
+  worth: "You need narration or voiceovers in English, at volume.",
+  know: "ElevenLabs still leads on emotional range and many languages. Test your language before cancelling.",
+  foot: "Setup: 20 min · Needs: any Mac or GPU",
+  body: [
+    {t:"table", head:["Model","Size","Strength","License"], rows:[
+      ["Kokoro-82M","82M params","Fast, clean narration","Apache 2.0"],
+      ["Chatterbox","≈ 0.5B","Voice cloning, emotion control","MIT"],
+      ["F5-TTS","≈ 0.3B","Zero-shot cloning","Code MIT; check weights"]
+    ]},
+    {t:"code", lang:"python", x:`# pip install kokoro soundfile
+from kokoro import KPipeline
+import soundfile as sf
+pipe = KPipeline(lang_code="a")          # American English
+for i, (_, _, audio) in enumerate(pipe("Your subscription is cancelled.", voice="af_heart")):
+    sf.write(f"line_{i}.wav", audio, 24000)`},
+    {t:"links", items:[["HF","hexgrad/Kokoro-82M","https://huggingface.co/hexgrad/Kokoro-82M","Weights and voices"], GH("resemble-ai/chatterbox","Voice cloning TTS")]}
+  ],
+  rel: ["otter","privacy"]
+},
+{
+  id: "otter", cat: "subs", name: "Otter.ai Pro", kind: "Otter · ≈ $17/mo",
+  now: 17, after: 0, mins: 10,
+  headline: "≈ $17/mo → $0: Whisper on your own machine",
+  desc: "OpenAI's Whisper transcribes meetings and voice notes locally, in close to 100 languages.",
+  detail: "Then paste the transcript into a local model with the meeting-notes prompt.",
+  worth: "You transcribe recordings rather than needing live meeting bots.",
+  know: "Otter joins calls automatically and labels speakers. Local setups need a speaker-diarization add-on for that.",
+  foot: "Setup: 10 min · Needs: any computer",
+  body: [
+    {t:"code", lang:"bash", x:`# macOS / Linux
+brew install whisper-cpp ffmpeg
+ffmpeg -i meeting.m4a -ar 16000 -ac 1 meeting.wav
+whisper-cli -m ggml-large-v3-turbo.bin -f meeting.wav -otxt     # download the model file from the repo first`},
+    {t:"p", x:"On a Mac, the app **MacWhisper** wraps the same models in a drag-and-drop UI."},
+    {t:"links", items:[GH("ggml-org/whisper.cpp","Fast Whisper in C/C++"), GH("SYSTRAN/faster-whisper","Python, GPU accelerated")]}
+  ],
+  rel: ["prompt-notes","elevenlabs"]
+},
+{
+  id: "grammarly", cat: "subs", name: "Grammarly Pro", kind: "Grammarly · $12–30/mo",
+  now: 30, after: 0, mins: 5,
+  headline: "$30/mo → $0: one prompt and a small local model",
+  desc: "An 8B model with a strict proofreading prompt fixes grammar and tone and lists every change.",
+  detail: "Works in any chat UI. Save the prompt as a preset.",
+  worth: "You paste text to check it, rather than needing inline underlines in every app.",
+  know: "Grammarly's browser extension checks as you type everywhere. A local model needs a copy-paste step.",
+  foot: "Setup: 5 min · Needs: 8 GB RAM",
+  body: [
+    {t:"code", lang:"bash", x:`ollama run qwen3:8b`},
+    {t:"p", x:"Then use the proofreading prompt below. It is also in the Prompts section."},
+    {t:"prompt", ref:"prompt-proof"}
+  ],
+  rel: ["prompt-proof","ollama"]
+},
+{
+  id: "video", cat: "subs", name: "Runway Pro", kind: "Runway · ≈ $35/mo",
+  now: 35, after: 3, mins: 60,
+  headline: "≈ $35/mo → power cost: Wan 2.2 video locally",
+  desc: "Wan 2.2 is an open video model from Alibaba. The 5B version runs on a 24 GB GPU and makes short 720p clips.",
+  detail: "Runs inside ComfyUI with ready-made workflows.",
+  worth: "You make many short clips and can wait minutes per clip.",
+  know: "Local video is slow: several minutes per few seconds of footage on a 3090. Hosted tools are faster and easier.",
+  foot: "Setup: 60 min · Needs: 24 GB GPU",
+  body: [
+    {t:"table", head:["Model","VRAM","Output"], rows:[
+      ["Wan2.2-TI2V-5B","24 GB","720p, text or image to video"],
+      ["Wan2.2-T2V-A14B","Multi-GPU or offloading","Higher quality, much slower"]
+    ]},
+    {t:"links", items:[GH("Wan-Video/Wan2.2","Code, weights, ComfyUI notes"), GH("comfyanonymous/ComfyUI","Workflow UI")]}
+  ],
+  rel: ["midjourney","gpu3090"]
+},
+
+/* ================= LOCAL LLM ================= */
+{
+  id: "ollama", cat: "local", name: "Ollama", kind: "Local runner", badge: ["Setup","60s"], mins: 2,
+  headline: "Install, pull, chat. Then point any app at localhost",
+  desc: "The easiest way to run open models. One command to install, one to run, an OpenAI-compatible API on port 11434.",
+  worth: "You want local models working tonight without reading docs.",
+  know: "The default context window is small. Raise it, or agents lose track of long files.",
+  foot: "Mac · Windows · Linux",
+  body: [
+    {t:"code", lang:"bash", x:`curl -fsSL https://ollama.com/install.sh | sh    # macOS: get the app from ollama.com
+ollama pull qwen3-coder:30b
+ollama run qwen3-coder:30b
+ollama ps                                       # what's loaded, GPU or CPU`},
+    {t:"h", x:"Use it from code"},
+    {t:"code", lang:"python", x:`from openai import OpenAI
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+r = client.chat.completions.create(
+    model="qwen3-coder:30b",
+    messages=[{"role": "user", "content": "Write a bash one-liner to find files over 1 GB"}])
+print(r.choices[0].message.content)`},
+    {t:"h", x:"Bigger context"},
+    {t:"code", lang:"bash", x:`OLLAMA_CONTEXT_LENGTH=32768 ollama serve`},
+    {t:"links", items:[GH("ollama/ollama","Docs and API reference"), ["Site","Model library","https://ollama.com/library","Tags and sizes"]]}
+  ],
+  rel: ["openwebui","fit","shelf"]
+},
+{
+  id: "llamacpp", cat: "local", name: "llama.cpp", kind: "Inference engine", badge: ["Control","Max"], mins: 15,
+  headline: "The engine under most local tools",
+  desc: "Runs GGUF models on CUDA, Metal, Vulkan, ROCm and CPU, with a built-in OpenAI-compatible server and web chat.",
+  worth: "You want every knob: offloading, context, quant, MoE expert placement.",
+  know: "Use --jinja for tool calling, or agents will break on chat templates.",
+  foot: "Every backend · every OS",
+  body: [
+    {t:"code", lang:"bash", x:`brew install llama.cpp       # or build from source for Vulkan / ROCm
+llama-server -hf ggml-org/gpt-oss-20b-GGUF --jinja -c 0 --port 8080
+# http://localhost:8080 for the chat UI, /v1 for the API`},
+    {t:"ul", items:[
+      "~-ngl 99~ puts all layers on the GPU.",
+      "~-c 0~ uses the model's full trained context.",
+      "~--n-cpu-moe N~ keeps N layers of MoE experts in system RAM, so big MoE models fit on small GPUs.",
+      "~-fa on~ turns on flash attention for less memory at long context."
+    ]},
+    {t:"links", items:[GH("ggml-org/llama.cpp","Build guide and server docs")]}
+  ],
+  rel: ["evox2","fit","quant"]
+},
+{
+  id: "lmstudio", cat: "local", name: "LM Studio", kind: "Desktop app", badge: ["Terminal","None"], mins: 5,
+  headline: "No terminal needed",
+  desc: "Browse models, see which quant fits your machine, chat, and serve an API, all in one app. Uses MLX on Macs.",
+  worth: "You prefer clicking to typing commands.",
+  know: "Free for personal use. Check the terms for commercial use.",
+  foot: "Mac · Windows · Linux",
+  body: [
+    {t:"code", lang:"bash", x:`lms get qwen/qwen3-30b-a3b
+lms server start          # http://localhost:1234/v1
+lms ps`},
+    {t:"links", items:[["App","LM Studio","https://lmstudio.ai",""], GH("lmstudio-ai/lms","CLI")]}
+  ],
+  rel: ["mlx","ollama"]
+},
+{
+  id: "mlx", cat: "local", name: "MLX on Apple silicon", kind: "Apple framework", badge: ["Fastest","Mac"], mins: 5,
+  headline: "The fastest way to run models on a Mac",
+  desc: "Apple's MLX uses unified memory directly. mlx-lm downloads, quantizes and serves models with one command.",
+  worth: "You have an M-series Mac with 32 GB or more.",
+  know: "macOS caps GPU memory at about 75% of RAM by default. Raise it with one sysctl.",
+  foot: "Apple silicon only",
+  body: [
+    {t:"code", lang:"bash", x:`pip install mlx-lm
+mlx_lm.chat --model mlx-community/Qwen3-30B-A3B-4bit
+mlx_lm.server --model mlx-community/Qwen3-30B-A3B-4bit --port 8080   # OpenAI-compatible
+
+# let the GPU use more memory on a 64 GB Mac (resets on reboot)
+sudo sysctl iogpu.wired_limit_mb=57344`},
+    {t:"links", items:[GH("ml-explore/mlx-lm","Run and fine-tune on Mac"), ["HF","mlx-community","https://huggingface.co/mlx-community","Ready MLX models"]]}
+  ],
+  rel: ["macmini","lmstudio"]
+},
+{
+  id: "vllm", cat: "local", name: "vLLM", kind: "Serving engine", badge: ["Users","Many"], mins: 20,
+  headline: "When many agents hit one box at once",
+  desc: "vLLM batches requests together, so ten parallel agents get far more total throughput than with Ollama.",
+  worth: "You share a GPU box with a team or run agents in parallel.",
+  know: "Needs NVIDIA (or AMD ROCm) GPUs. Not for Macs.",
+  foot: "Linux · NVIDIA / AMD",
+  body: [
+    {t:"code", lang:"bash", x:`pip install vllm
+vllm serve Qwen/Qwen3-32B-AWQ --tensor-parallel-size 2 --max-model-len 32768
+# OpenAI-compatible API on :8000`},
+    {t:"links", items:[GH("vllm-project/vllm","Docs and supported models")]}
+  ],
+  rel: ["dgx","gpu3090"]
+},
+{
+  id: "fit", cat: "local", name: "Will it fit?", kind: "VRAM rule", badge: ["Rule","B×q/8"], mins: 1,
+  headline: "Parameters × bits ÷ 8, plus room for context",
+  desc: "A 30B model at 4-bit needs about 18 GB. MoE models need memory for all experts, even though few run per token.",
+  worth: "You're about to buy hardware or download a 100 GB model.",
+  know: "Long context adds gigabytes of KV cache on top. Leave 10–20% headroom.",
+  foot: "Includes a live estimator",
+  body: [
+    {t:"widget", w:"speed"},
+    {t:"table", head:["Model","Total / active","Q4 size","Smallest box"], rows:[
+      ["Qwen3-8B","8B / 8B","≈ 5 GB","Any 16 GB laptop"],
+      ["gpt-oss-20b","21B / 3.6B","≈ 13 GB (MXFP4)","16 GB GPU or Mac"],
+      ["Qwen3-30B-A3B","30B / 3.3B","≈ 18 GB","RTX 3090, 32 GB Mac"],
+      ["Qwen3-32B","32B / 32B","≈ 20 GB","RTX 3090"],
+      ["Llama 3.3 70B","70B / 70B","≈ 42 GB","2× 3090, 64 GB Mac"],
+      ["gpt-oss-120b","117B / 5.1B","≈ 63 GB (MXFP4)","128 GB box"],
+      ["Qwen3-235B-A22B","235B / 22B","≈ 140 GB (Q3 ≈ 100)","128 GB box at Q3"],
+      ["DeepSeek V3 / R1","671B / 37B","≈ 400 GB","Mac Studio 512 GB"]
+    ]},
+    {t:"note", x:"**Speed comes from bandwidth.** Each token reads every active weight once, so tokens/s ≈ memory bandwidth ÷ size of active weights."}
+  ],
+  rel: ["quant","shelf","devices"]
+},
+{
+  id: "quant", cat: "local", name: "Quantization", kind: "Q4, Q8, GGUF", badge: ["Default","Q4_K_M"], mins: 1,
+  headline: "Which quant to download",
+  desc: "Q4_K_M is the sweet spot for most models. Go Q5–Q6 if memory allows. Below Q3, dense models get noticeably worse.",
+  worth: "A model card lists twenty files and you don't know which one.",
+  know: "Big MoE models tolerate low quants better than dense ones. A Q3 235B often beats a Q8 32B.",
+  foot: "GGUF · MLX · AWQ",
+  body: [
+    {t:"table", head:["Quant","Bits ≈","Quality","Use when"], rows:[
+      ["Q8_0","8.5","Near lossless","You have spare memory"],
+      ["Q6_K","6.6","Very close to full","Good default on big machines"],
+      ["Q5_K_M","5.7","Close","Slightly more room than Q4"],
+      ["Q4_K_M","4.8","Good","Default for most people"],
+      ["Q3 / UD-Q3_K_XL","3.5","Usable on large MoE","Fitting 235B into 128 GB"],
+      ["Q2","2.6","Rough","Only for very large MoE"]
+    ]},
+    {t:"links", items:[["HF","Unsloth quants","https://huggingface.co/unsloth","Dynamic quants that hold quality at low bits"]]}
+  ],
+  rel: ["fit","llamacpp"]
+},
+{
+  id: "shelf", cat: "local", name: "Open model shelf", kind: "What to download", badge: ["Picks","8"], mins: 1,
+  headline: "Starting picks by job, all offline",
+  desc: "Coding: Qwen3-Coder-30B-A3B. All-rounder: gpt-oss-120b. Small and fast: gpt-oss-20b. Vision: Gemma 3 27B.",
+  worth: "You want a sane default instead of reading leaderboards for an hour.",
+  know: "New open models ship monthly. Check LMArena or Artificial Analysis before a big download.",
+  foot: "Updated 28 Nov 2026",
+  body: [
+    {t:"table", head:["Job","Model","Ollama tag"], rows:[
+      ["Coding agent","Qwen3-Coder-30B-A3B","qwen3-coder:30b"],
+      ["All-rounder (128 GB)","gpt-oss-120b","gpt-oss:120b"],
+      ["Small and fast","gpt-oss-20b","gpt-oss:20b"],
+      ["General chat","Qwen3-30B-A3B","qwen3:30b"],
+      ["Agentic, big","GLM-4.5-Air","via llama.cpp / MLX"],
+      ["Vision + text","Gemma 3 27B","gemma3:27b"],
+      ["Autocomplete","Qwen2.5-Coder 1.5B base","qwen2.5-coder:1.5b-base"],
+      ["Frontier class","Kimi K2, DeepSeek V3.x","usually via API"]
+    ]},
+    {t:"links", items:[["Site","LMArena","https://lmarena.ai/leaderboard",""], ["Site","Artificial Analysis","https://artificialanalysis.ai",""], ["Site","Ollama library","https://ollama.com/library",""]]}
+  ],
+  rel: ["fit","ollama"]
+},
+{
+  id: "openwebui", cat: "local", name: "Open WebUI", kind: "Your own ChatGPT", badge: ["Setup","1 cmd"], mins: 5,
+  headline: "ChatGPT-style UI over your own models",
+  desc: "Chats, file upload and RAG, web search, voice, user accounts and per-chat model switching. One Docker command.",
+  worth: "You want the ChatGPT experience without the ChatGPT bill.",
+  know: "Bind it to localhost or a VPN. Don't expose it to the open internet without auth.",
+  foot: "Docker · works with Ollama and any API",
+  body: [
+    {t:"code", lang:"bash", x:`docker run -d -p 3000:8080 \\
+  --add-host=host.docker.internal:host-gateway \\
+  -v open-webui:/app/backend/data \\
+  --name open-webui --restart always \\
+  ghcr.io/open-webui/open-webui:main`},
+    {t:"links", items:[GH("open-webui/open-webui","Self-hosted AI interface")]}
+  ],
+  rel: ["ollama","chatgpt-pro","privacy"]
+},
+{
+  id: "privacy", cat: "local", name: "Local means private", kind: "Why it matters", badge: ["Sent out","0 B"], mins: 1,
+  headline: "Prompts and code never leave the box",
+  desc: "No training on your data, no retention policy, works offline. For NDA client work this alone justifies the hardware.",
+  worth: "You handle client code, contracts or personal data.",
+  know: "Ollama's port 11434 has no auth. Never expose it publicly; use Tailscale to reach it remotely.",
+  foot: "Checklist inside",
+  body: [
+    {t:"ul", items:[
+      "Bind servers to localhost, or use a private VPN such as Tailscale.",
+      "Check which editor extensions send telemetry, even with a local model.",
+      "Free API tiers often use prompts for training. Keep private work local."
+    ]},
+    {t:"links", items:[["Site","Tailscale","https://tailscale.com","Reach your box from anywhere, privately"]]}
+  ],
+  rel: ["openwebui","miners"]
+},
+
+/* ================= PROMPTS ================= */
+{
+  id: "prompt-coder", cat: "prompts", name: "Local coding agent prompt", kind: "System prompt", badge: ["Copy","Prompt"], mins: 1,
+  headline: "Make a 30B model behave like a careful senior dev",
+  desc: "Small models wander. This system prompt keeps them on one task, with small diffs and a check after each change.",
+  worth: "Your local agent rewrites whole files or forgets the task.",
+  know: "Pair it with temperature 0.2–0.4 and at least 32K context.",
+  foot: "Works with Cline, Aider, OpenCode",
+  body: [
+    {t:"prompt", x:`You are a careful senior engineer working in an existing codebase.
+
+Rules:
+1. Before editing, restate the task in one sentence and list the files you will touch.
+2. Read a file before you change it. Never guess at code you have not seen.
+3. Make the smallest change that solves the task. Do not reformat or rename unrelated code.
+4. After each change, run the relevant test or build command and read the output.
+5. If a command fails, fix the cause. Do not retry the same command unchanged.
+6. If the task is ambiguous, ask one specific question instead of guessing.
+7. When done, reply with: what changed, which files, and how you verified it.
+
+Never invent APIs, packages or file paths. If unsure, search the codebase first.`},
+    {t:"h", x:"Settings that help small models"},
+    {t:"table", head:["Setting","Value","Why"], rows:[
+      ["Temperature","0.2–0.4","Fewer creative detours"],
+      ["Context","32K+","Agent loops read many files"],
+      ["Model","Qwen3-Coder-30B-A3B or better","Trained for tool calls"]
+    ]}
+  ],
+  rel: ["cursor","claude-max","agents"]
+},
+{
+  id: "prompt-research", cat: "prompts", name: "Research prompt", kind: "Perplexity replacement", badge: ["Copy","Prompt"], mins: 1,
+  headline: "Cited answers from search results",
+  desc: "Use with Open WebUI web search or Perplexica. Forces citations, flags disagreements and refuses to make things up.",
+  worth: "You replaced Perplexity and want the same answer format.",
+  know: "The model can only cite what search returns. Bad results, bad answer.",
+  foot: "Any model with 8K+ context",
+  body: [
+    {t:"prompt", x:`You are a research assistant. Answer the question using only the search results below.
+
+- Cite every factual claim with [n], matching the result number.
+- If results disagree, say so and show both sides with citations.
+- If the results do not answer the question, say "Not found in sources" and suggest a better search query.
+- Start with a 2-sentence answer. Then give details as short bullet points.
+- End with a "Sources" list: [n] title, site, date if shown.
+
+Question: {question}
+
+Search results:
+{results}`}
+  ],
+  rel: ["perplexity","openwebui"]
+},
+{
+  id: "prompt-proof", cat: "prompts", name: "Proofreading prompt", kind: "Grammarly replacement", badge: ["Copy","Prompt"], mins: 1,
+  headline: "Fix the writing, keep your voice",
+  desc: "Returns the corrected text, then a list of every change with the reason. Works well on 8B models.",
+  worth: "You want Grammarly-style fixes without a subscription.",
+  know: "Paste one section at a time on small models for best results.",
+  foot: "Qwen3-8B or larger",
+  body: [
+    {t:"prompt", x:`Proofread the text below.
+
+- Fix grammar, spelling, punctuation and clear awkward phrasing.
+- Keep my voice, tone and word choices unless they are wrong.
+- Do not add new ideas, remove content or make it more formal.
+
+Reply in two parts:
+1. CORRECTED: the full corrected text.
+2. CHANGES: a bullet list, each as "original → fixed (reason)".
+
+If nothing needs changing, reply "No changes needed."
+
+Text:
+{text}`}
+  ],
+  rel: ["grammarly"]
+},
+{
+  id: "prompt-router", cat: "prompts", name: "Router prompt", kind: "Local vs frontier", badge: ["Saves","$$$"], mins: 1,
+  headline: "Let a small model decide who answers",
+  desc: "A local 8B model classifies each task. Easy ones stay local and free; only hard ones go to a paid API.",
+  worth: "You run a graph or script and want to cut API spend automatically.",
+  know: "Log every routing decision for a week and adjust the examples.",
+  foot: "Returns JSON",
+  body: [
+    {t:"prompt", x:`Classify the task below. Reply with JSON only.
+
+Use "local" for: summarising, extracting fields, rewriting, translating, simple code edits, formatting, classification.
+Use "frontier" for: multi-file refactors, subtle bugs, math proofs, legal or medical judgement, tasks where a wrong answer is costly.
+
+{"route": "local" | "frontier", "reason": "<one short sentence>"}
+
+Task:
+{task}`},
+    {t:"code", lang:"python", x:`import json
+route = json.loads(local_llm(ROUTER_PROMPT.format(task=task)))["route"]
+answer = local_llm(task) if route == "local" else frontier_llm(task)`}
+  ],
+  rel: ["layers","litellm","hybrid"]
+},
+{
+  id: "prompt-notes", cat: "prompts", name: "Meeting notes prompt", kind: "Otter replacement", badge: ["Copy","Prompt"], mins: 1,
+  headline: "Transcript in, decisions and action items out",
+  desc: "Feed a Whisper transcript to a local model and get a summary, decisions and owners with deadlines.",
+  worth: "You record calls and never read the transcript.",
+  know: "For transcripts longer than the context, split into chunks, summarise each, then merge.",
+  foot: "Pairs with whisper.cpp",
+  body: [
+    {t:"prompt", x:`Below is a meeting transcript. Write:
+
+SUMMARY: 3–5 sentences on what was discussed.
+DECISIONS: bullet list of what was agreed.
+ACTION ITEMS: bullet list as "Owner — task — deadline". Write "unassigned" or "no date" if not said.
+OPEN QUESTIONS: anything raised but not resolved.
+
+Only use what is in the transcript. Do not invent names or dates.
+
+Transcript:
+{transcript}`}
+  ],
+  rel: ["otter"]
+},
+{
+  id: "prompt-image", cat: "prompts", name: "Image prompt formula", kind: "Midjourney replacement", badge: ["Copy","Prompt"], mins: 1,
+  headline: "Subject, setting, light, lens, style",
+  desc: "FLUX and Qwen-Image follow plain sentences, not Midjourney's keyword soup. This formula gets consistent results.",
+  worth: "Your local images look generic compared to Midjourney.",
+  know: "FLUX ignores negative prompts. Describe what you want, not what you don't.",
+  foot: "FLUX · Qwen-Image · SDXL",
+  body: [
+    {t:"prompt", x:`[Subject doing action], [setting and time], [lighting], [camera and lens], [style and mood], [composition].
+
+Example:
+A used RTX 3090 graphics card on a wooden workbench next to a crossed-out invoice, late evening workshop, warm desk lamp from the left with soft shadows, shot on 50mm at f/2.8 with shallow depth of field, editorial product photography, muted colours, centered composition with empty space at the top for a headline.`},
+    {t:"ul", items:["Put text you want in the image in quotes: a sign that says \"$200 → $2\".","Keep prompts under about 80 words for FLUX.","Lock the seed when you iterate on one detail."]}
+  ],
+  rel: ["midjourney"]
+},
+{
+  id: "prompt-small", cat: "prompts", name: "Prompting small models", kind: "7 rules", badge: ["Rules","7"], mins: 2,
+  headline: "What changes when the model is 8–30B",
+  desc: "Small models need more structure: one task per call, explicit output format, examples, and low temperature.",
+  worth: "Your local model gives worse answers than you expected.",
+  know: "Most bad local results come from prompts written for frontier models.",
+  foot: "Applies to every local model",
+  body: [
+    {t:"ol", items:[
+      "**One task per call.** Split \"read, summarise and email\" into three calls.",
+      "**Show the output format.** Give an exact template or JSON schema.",
+      "**Add one or two examples.** Small models copy patterns well.",
+      "**Put instructions at the end** of long inputs, right before the answer.",
+      "**Lower temperature** to 0.2–0.5 for factual and code tasks.",
+      "**Ask for reasoning first** on hard tasks, then the answer.",
+      "**Check and retry.** Validate JSON or tests in code and re-ask on failure."
+    ]}
+  ],
+  rel: ["prompt-coder","layers"]
+},
+
+/* ================= HARDWARE ================= */
+{
+  id: "gpu3090", cat: "hardware", name: "Used RTX 3090", kind: "eBay · ≈ $750", badge: ["VRAM","24 GB"], mins: 60,
+  headline: "24 GB VRAM for four months of Claude Max",
+  desc: "Still the best VRAM per dollar. 936 GB/s makes 30B MoE models like Qwen3-30B-A3B feel instant.",
+  worth: "You have a desktop PC and want the fastest local speed per dollar.",
+  know: "Needs an 850 W+ PSU and a case with room for a 3-slot card. Power-limit to about 250 W for quieter running.",
+  foot: "Article: Jun 16 · 1.4M views",
+  body: [
+    {t:"stats", items:[["VRAM","24 GB"],["Bandwidth","936 GB/s"],["Board power","350 W"],["Used price","$700–900"]]},
+    {t:"h", x:"Buying checklist"},
+    {t:"ul", items:[
+      "Ask for a photo of it running a stress test with temperatures visible.",
+      "Ex-mining cards are often fine; check fans and that memory temps stay under about 100 °C.",
+      "Two 3090s (48 GB) run 70B at Q4. NVLink is not needed for inference."
+    ]},
+    {t:"code", lang:"bash", x:`curl -fsSL https://ollama.com/install.sh | sh
+ollama run qwen3-coder:30b
+sudo nvidia-smi -pl 250      # cap power, lose only a few % speed`},
+    {t:"links", items:[["Forum","r/LocalLLaMA","https://www.reddit.com/r/LocalLLaMA/","Real build threads"]]}
+  ],
+  rel: ["devices","fit","ollama"]
+},
+{
+  id: "evox2", cat: "hardware", name: "GMKtec EVO-X2", kind: "Ryzen AI Max+ 395 · ≈ $2,000", badge: ["Runs","235B"], mins: 60,
+  headline: "A mini PC that runs a 235B model",
+  desc: "128 GB of unified memory shared by CPU and GPU. Qwen3-235B-A22B fits at a 3-bit quant; gpt-oss-120b runs fast.",
+  worth: "You want the largest models per dollar in a small, quiet box.",
+  know: "Use Linux for the biggest models: it lets the GPU borrow more memory than the Windows BIOS setting.",
+  foot: "Article: Jun 13 · 1.6M views",
+  body: [
+    {t:"stats", items:[["Memory","128 GB LPDDR5X"],["Bandwidth","256 GB/s"],["235B at Q3","≈ 10 tok/s reported"],["gpt-oss-120b","≈ 40+ tok/s reported"]]},
+    {t:"code", lang:"bash", x:`git clone https://github.com/ggml-org/llama.cpp && cd llama.cpp
+cmake -B build -DGGML_VULKAN=ON && cmake --build build -j
+./build/bin/llama-server \\
+  -hf unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF:UD-Q3_K_XL \\
+  -ngl 99 -c 16384 --jinja --port 8080`},
+    {t:"links", items:[GH("ggml-org/llama.cpp","Vulkan backend"), ["HF","Qwen3-235B GGUF","https://huggingface.co/unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF","Pick UD-Q2 or UD-Q3"], ["Site","Framework Desktop","https://frame.work/desktop","Same chip, different box"]]}
+  ],
+  rel: ["devices","quant","llamacpp"]
+},
+{
+  id: "macmini", cat: "hardware", name: "Mac mini M4 Pro", kind: "Apple · ≈ $2,000 at 64 GB", badge: ["Power","≈ 5 W"], mins: 15,
+  headline: "$200/mo → $3: one silent Apple box",
+  desc: "64 GB unified memory runs 30B MoE models at chat speed with MLX. Idles at about 5 W, so it can stay on 24/7.",
+  worth: "You want a quiet box that doubles as a home server.",
+  know: "Buy memory, not CPU cores. Memory can't be upgraded later.",
+  foot: "Article: Jun 2 · 3M views",
+  body: [
+    {t:"stats", items:[["Memory","up to 64 GB"],["Bandwidth","273 GB/s"],["Idle / load","≈ 5 / 50 W"],["Running cost","≈ $2–3/mo"]]},
+    {t:"code", lang:"bash", x:`pip install mlx-lm
+mlx_lm.server --model mlx-community/Qwen3-30B-A3B-4bit --port 8080`},
+    {t:"links", items:[GH("ml-explore/mlx-lm","MLX language models")]}
+  ],
+  rel: ["mlx","devices","power"]
+},
+{
+  id: "dgx", cat: "hardware", name: "NVIDIA DGX Spark", kind: "NVIDIA · $3,999", badge: ["Memory","128 GB"], mins: 20,
+  headline: "$200/mo → $2: the full CUDA stack on your desk",
+  desc: "GB10 chip with 128 GB unified memory. Everything built for NVIDIA in the cloud runs here unchanged.",
+  worth: "You want CUDA tools (vLLM, fine-tuning) plus big models in one quiet box.",
+  know: "Bandwidth (273 GB/s) is similar to a Mac mini, so token speed is similar. The edge is software and fine-tuning.",
+  foot: "Article: May 25 · 4.3M views",
+  body: [
+    {t:"stats", items:[["Memory","128 GB"],["Bandwidth","273 GB/s"],["AI compute","up to 1 PFLOP FP4"],["Two linked","models up to ≈ 405B"]]},
+    {t:"code", lang:"bash", x:`ollama run gpt-oss:120b
+vllm serve openai/gpt-oss-120b --host 0.0.0.0 --port 8000`},
+    {t:"links", items:[["Docs","DGX Spark","https://www.nvidia.com/en-us/products/workstations/dgx-spark/","Specs and playbooks"]]}
+  ],
+  rel: ["vllm","devices"]
+},
+{
+  id: "devices", cat: "hardware", name: "Every device compared", kind: "7 boxes", badge: ["Boxes","7"], mins: 1,
+  headline: "Memory decides what fits. Bandwidth decides speed",
+  desc: "From a $750 used GPU to a 512 GB Mac Studio, side by side with what each one actually runs.",
+  worth: "You're choosing what to buy.",
+  know: "Prices are approximate and move monthly.",
+  foot: "Article: Jun 26 · 1.3M views",
+  body: [
+    {t:"table", head:["Device","Memory","Bandwidth","Price ≈","Sweet spot"], rows:[
+      ["Used RTX 3090","24 GB","936 GB/s","$700–900","30B at Q4, fastest per $"],
+      ["RTX 5090","32 GB","1,792 GB/s","$1,999 MSRP","32B dense, fastest card"],
+      ["Mac mini M4 Pro","64 GB","273 GB/s","$2,000","30B MoE, silent"],
+      ["Mac Studio M4 Max","128 GB","546 GB/s","$3,500+","70B dense, 120B MoE"],
+      ["Mac Studio M3 Ultra","512 GB","819 GB/s","$9,500 at 512 GB","DeepSeek / Kimi class"],
+      ["Ryzen AI Max+ 395","128 GB","256 GB/s","$2,000","235B MoE at Q3"],
+      ["DGX Spark","128 GB","273 GB/s","$3,999","120B + CUDA"]
+    ]},
+    {t:"widget", w:"speed"}
+  ],
+  rel: ["fit","gpu3090","evox2","macmini","dgx"]
+},
+{
+  id: "power", cat: "hardware", name: "Electricity math", kind: "Running cost", badge: ["Per mo","$1–18"], mins: 1,
+  headline: "What a box costs to run each month",
+  desc: "Watts ÷ 1000 × hours × 30 × price per kWh. A Mac mini costs about $1–2; a 3090 rig $9–18.",
+  worth: "You want the real \"after\" number.",
+  know: "Assumes $0.17/kWh. Check your own rate.",
+  foot: "Table inside",
+  body: [
+    {t:"table", head:["Box","Load","4 h/day","8 h/day"], rows:[
+      ["Mac mini M4 Pro","≈ 50 W","$1.02","$2.04"],
+      ["Ryzen AI Max+ 395","≈ 130 W","$2.65","$5.30"],
+      ["DGX Spark","≈ 170 W","$3.47","$6.94"],
+      ["RTX 3090 rig","≈ 450 W","$9.18","$18.36"],
+      ["2× RTX 3090 rig","≈ 800 W","$16.32","$32.64"]
+    ]}
+  ],
+  rel: ["calculator","macmini"]
+},
+
+/* ================= CHEAP APIS ================= */
+{
+  id: "kimi", cat: "api", name: "Kimi K2", kind: "Moonshot · from $19/mo", badge: ["Params","1T"], mins: 5,
+  headline: "Every way to kill a $439 bill with $19 of Kimi",
+  desc: "1T-parameter open MoE (32B active) built for agentic coding, with an Anthropic-compatible endpoint.",
+  worth: "You want near-frontier coding at a fraction of the price.",
+  know: "Model ids and plan prices change; check the Moonshot console.",
+  foot: "Article: Aug 21 · 432K views",
+  body: [
+    {t:"table", head:["Route","Replaces","How"], rows:[
+      ["Kimi as daily model","Chat subscription","kimi.com or API"],
+      ["K2 in Claude Code","Claude Max","Anthropic-compatible URL"],
+      ["Batch API","Full-price bulk jobs","50% off async"],
+      ["GLM plan","Second coding plan","Z.ai endpoint"],
+      ["Self-hosted","Everything","Open weights"],
+      ["Open agents","Paid wrappers","Cline, OpenCode, Aider"]
+    ]},
+    {t:"code", lang:"bash", x:`export ANTHROPIC_BASE_URL=https://api.moonshot.ai/anthropic
+export ANTHROPIC_AUTH_TOKEN=sk-your-moonshot-key
+claude`},
+    {t:"links", items:[GH("MoonshotAI/Kimi-K2","Model card"), GH("MoonshotAI/kimi-cli","Moonshot's CLI agent"), ["HF","Kimi-K2-Instruct","https://huggingface.co/moonshotai/Kimi-K2-Instruct","Weights"]]}
+  ],
+  rel: ["claude-max","glm","batch"]
+},
+{
+  id: "glm", cat: "api", name: "GLM coding plan", kind: "Z.ai", badge: ["From","few $"], mins: 5,
+  headline: "GLM inside Claude Code for a few dollars",
+  desc: "Zhipu's GLM models are strong at agentic coding. The plan speaks the Anthropic API.",
+  worth: "You want a second cheap coding model next to Kimi.",
+  know: "Plan tiers and prompt limits change often.",
+  foot: "Anthropic-compatible",
+  body: [
+    {t:"code", lang:"bash", x:`export ANTHROPIC_BASE_URL=https://api.z.ai/api/anthropic
+export ANTHROPIC_AUTH_TOKEN=your-zai-key
+claude`},
+    {t:"links", items:[["Site","Z.ai","https://z.ai",""], GH("zai-org/GLM-4.5","Open weights")]}
+  ],
+  rel: ["kimi","claude-max"]
+},
+{
+  id: "miners", cat: "api", name: "Miner-run inference", kind: "Bittensor · OpenRouter", badge: ["Some","$0"], mins: 10,
+  headline: "Miners farm tokens almost free",
+  desc: "Decentralized networks pay GPU owners to serve open models, so prices are low and some models are free.",
+  worth: "You run lots of non-private jobs on open models.",
+  know: "Free and decentralized endpoints may log prompts. Keep private work local.",
+  foot: "Article: Jun 21 · 1.1M views",
+  body: [
+    {t:"table", head:["Source","What","Cost"], rows:[
+      ["Chutes (Bittensor)","Miners serve DeepSeek, Qwen, GLM","Very low; some free"],
+      ["OpenRouter :free","Rate-limited free variants","$0 with daily caps"],
+      ["Vast.ai / RunPod","Rent a GPU by the hour","3090 ≈ $0.20–0.30/hr"]
+    ]},
+    {t:"code", lang:"bash", x:`curl https://openrouter.ai/api/v1/chat/completions \\
+  -H "Authorization: Bearer $OPENROUTER_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model": "deepseek/deepseek-chat-v3.1:free", "messages": [{"role": "user", "content": "hi"}]}'
+# pick any current ":free" model id from openrouter.ai/models`},
+    {t:"links", items:[["Site","Chutes","https://chutes.ai",""], ["Site","OpenRouter","https://openrouter.ai/models",""], ["Site","Vast.ai","https://vast.ai",""]]}
+  ],
+  rel: ["freetiers","litellm"]
+},
+{
+  id: "freetiers", cat: "api", name: "Free API tiers", kind: "5 providers", badge: ["Cost","$0"], mins: 10,
+  headline: "Real APIs with real free quotas",
+  desc: "Google AI Studio, Groq, Cerebras, OpenRouter and GitHub Models all have free tiers good enough for side projects.",
+  worth: "You build small tools and scripts.",
+  know: "Limits change and free tiers may train on your data.",
+  foot: "Links inside",
+  body: [
+    {t:"table", head:["Provider","Free","Good for"], rows:[
+      ["Google AI Studio","Gemini API, rate-limited","Long documents, vision"],
+      ["Groq","Open models","Very fast replies"],
+      ["Cerebras","Open models","Very fast replies"],
+      ["OpenRouter",":free models","Trying many models"],
+      ["GitHub Models","Playground + API quota","Prototypes"]
+    ]},
+    {t:"links", items:[["Site","Google AI Studio","https://aistudio.google.com",""], ["Site","GroqCloud","https://console.groq.com",""], ["Site","Cerebras","https://cloud.cerebras.ai",""], ["Site","GitHub Models","https://github.com/marketplace/models",""]]}
+  ],
+  rel: ["miners","google-ultra"]
+},
+{
+  id: "batch", cat: "api", name: "Batch + prompt caching", kind: "OpenAI · Anthropic", badge: ["Off","−50%"], mins: 15,
+  headline: "Half price on the same frontier model",
+  desc: "Batch APIs cost 50% less for jobs that can wait. Cached prompt prefixes on Anthropic cost 10% of normal input.",
+  worth: "You must use a frontier model for bulk work.",
+  know: "Batch results arrive within 24 hours, usually much sooner.",
+  foot: "Code inside",
+  body: [
+    {t:"code", lang:"python", x:`from anthropic import Anthropic
+client = Anthropic()
+batch = client.messages.batches.create(requests=[
+    {"custom_id": f"doc-{i}",
+     "params": {"model": "claude-sonnet-5-5", "max_tokens": 1024,
+                "messages": [{"role": "user", "content": f"Summarize:\\n{doc}"}]}}
+    for i, doc in enumerate(docs)
+])
+print(batch.id)`},
+    {t:"links", items:[["Docs","Anthropic batches","https://docs.anthropic.com/en/docs/build-with-claude/batch-processing",""], ["Docs","Prompt caching","https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",""], ["Docs","OpenAI Batch API","https://platform.openai.com/docs/guides/batch",""]]}
+  ],
+  rel: ["kimi","prompt-router"]
+},
+
+/* ================= AGENTS & TOOLS ================= */
+{
+  id: "claude-anywhere", cat: "tools", name: "Claude Code on any model", kind: "Router setup", badge: ["Models","Any"], mins: 10,
+  headline: "Keep the agent, swap the bill underneath",
+  desc: "Anthropic-compatible providers work directly. For local Ollama models, put claude-code-router in between.",
+  worth: "You like Claude Code but not its price.",
+  know: "Local models are weaker in long agent loops. Use a 30B+ coder with 32K+ context.",
+  foot: "Config inside",
+  body: [
+    {t:"code", lang:"bash", x:`npm install -g @anthropic-ai/claude-code @musistudio/claude-code-router
+ccr code`},
+    {t:"code", lang:"json", x:`// ~/.claude-code-router/config.json
+{
+  "Providers": [{
+    "name": "ollama",
+    "api_base_url": "http://localhost:11434/v1/chat/completions",
+    "api_key": "ollama",
+    "models": ["qwen3-coder:30b"]
+  }],
+  "Router": { "default": "ollama,qwen3-coder:30b" }
+}`},
+    {t:"links", items:[GH("musistudio/claude-code-router","Route Claude Code anywhere"), ["Docs","Claude Code settings","https://docs.anthropic.com/en/docs/claude-code/settings","Environment variables"]]}
+  ],
+  rel: ["claude-max","prompt-coder"]
+},
+{
+  id: "agents", cat: "tools", name: "Open-source agents", kind: "5 tools", badge: ["Free","OSS"], mins: 10,
+  headline: "Aider, OpenCode, Cline, Roo Code, Continue",
+  desc: "Model-agnostic coding agents. Bring a key or your own GPU.",
+  worth: "You want Cursor or Copilot features without lock-in.",
+  know: "They're only as good as the model you plug in.",
+  foot: "Install commands inside",
+  body: [
+    {t:"table", head:["Agent","Where","Best for"], rows:[
+      ["Aider","Terminal","Pair programming with git commits"],
+      ["OpenCode","Terminal","Claude Code-style, any provider"],
+      ["Cline","VS Code","Plan / act with approvals"],
+      ["Roo Code","VS Code","Custom modes"],
+      ["Continue","VS Code, JetBrains","Autocomplete + chat"]
+    ]},
+    {t:"code", lang:"bash", x:`python -m pip install aider-install && aider-install
+export OLLAMA_API_BASE=http://127.0.0.1:11434
+aider --model ollama_chat/qwen3-coder:30b`},
+    {t:"links", items:[GH("Aider-AI/aider",""), GH("sst/opencode",""), GH("cline/cline",""), GH("RooCodeInc/Roo-Code",""), GH("continuedev/continue","")]}
+  ],
+  rel: ["cursor","prompt-coder"]
+},
+{
+  id: "litellm", cat: "tools", name: "LiteLLM proxy", kind: "One endpoint", badge: ["URL","1"], mins: 15,
+  headline: "Every model behind one URL, with spend tracking",
+  desc: "Local, Kimi and free-tier models under one OpenAI-compatible endpoint. Switch models in config, not in code.",
+  worth: "You use more than two providers.",
+  know: "Add budgets per key so a runaway script can't burn money.",
+  foot: "YAML inside",
+  body: [
+    {t:"code", lang:"yaml", x:`model_list:
+  - model_name: coder
+    litellm_params:
+      model: ollama_chat/qwen3-coder:30b
+      api_base: http://localhost:11434
+  - model_name: kimi
+    litellm_params:
+      model: moonshot/kimi-k2-0905-preview
+      api_key: os.environ/MOONSHOT_API_KEY`},
+    {t:"code", lang:"bash", x:`pip install 'litellm[proxy]'
+litellm --config config.yaml     # http://localhost:4000`},
+    {t:"links", items:[GH("BerriAI/litellm","Proxy, routing, budgets")]}
+  ],
+  rel: ["prompt-router","miners"]
+},
+
+/* ================= WORKFLOW & MONEY ================= */
+{
+  id: "start", cat: "workflow", name: "Start here", kind: "30-minute path", badge: ["Time","30 min"], mins: 30,
+  headline: "Kill your first subscription tonight",
+  desc: "Four steps, from the cheapest swap to your first local model, without buying anything.",
+  worth: "You're new to this and want a clear order.",
+  know: "Don't cancel anything until you've used the replacement for a week.",
+  foot: "No hardware needed",
+  body: [
+    {t:"ol", items:[
+      "**Open the calculator** and tick what you pay for. Look at the biggest line.",
+      "**If it's Claude Max or Cursor**: set up Kimi or GLM in Claude Code (5 minutes).",
+      "**Install Ollama** and run gpt-oss:20b on the computer you already have.",
+      "**Add Open WebUI** so it feels like ChatGPT. Use it for a week.",
+      "**Cancel** the subscription you didn't miss. Keep one $20 plan as backup."
+    ]}
+  ],
+  rel: ["calculator","claude-max","ollama","openwebui"]
+},
+{
+  id: "calculator", cat: "workflow", name: "Bill calculator", kind: "Interactive", badge: ["Payback","mo"], mins: 1,
+  headline: "Tick what you pay, see what you'd keep",
+  desc: "Uses the replacement costs from every card on this page, plus optional hardware for payback months.",
+  worth: "You want your own number, not mine.",
+  know: "Local replacements assume you own the hardware; add it to see payback.",
+  foot: "Live calculator",
+  body: [
+    {t:"widget", w:"calc"},
+    {t:"p", x:"**Payback** = hardware price ÷ monthly saving. Resale value isn't counted; used GPUs and Macs keep a good part of it."}
+  ],
+  rel: ["power","hybrid","honest"]
+},
+{
+  id: "layers", cat: "workflow", name: "Graph engineering", kind: "5-layer map", badge: ["Layers","5"], mins: 20,
+  headline: "From prompt engineering to graph engineering",
+  desc: "Prompt, context, tools, agents, graph. A cheap model inside a good graph often beats an expensive model with a clever prompt.",
+  worth: "You spent a year tuning prompts (like I did).",
+  know: "In a graph each node picks its own model. That's where the savings are.",
+  foot: "Article: Aug 1 · 371K views",
+  body: [
+    {t:"table", head:["Layer","You control","Tools"], rows:[
+      ["1 · Prompt","Wording, examples, format","System prompts"],
+      ["2 · Context","What the model sees","RAG, summaries, caching"],
+      ["3 · Tools","What it can do","Function calling, MCP"],
+      ["4 · Agents","Plan, act, check loops","Claude Code, Aider"],
+      ["5 · Graph","Steps and models as a state machine","LangGraph, GraphRAG"]
+    ]},
+    {t:"code", lang:"python", x:`from typing import TypedDict
+from langgraph.graph import StateGraph, START, END
+
+class State(TypedDict):
+    task: str
+    plan: str
+    result: str
+
+def plan(s: State):  return {"plan": local_llm(f"Plan steps for: {s['task']}")}
+def act(s: State):   return {"result": frontier_llm(f"Execute: {s['plan']}")}
+
+g = StateGraph(State)
+g.add_node("plan", plan); g.add_node("act", act)
+g.add_edge(START, "plan"); g.add_edge("plan", "act"); g.add_edge("act", END)
+app = g.compile()`},
+    {t:"links", items:[GH("langchain-ai/langgraph","Stateful LLM graphs"), GH("microsoft/graphrag","Graph retrieval"), GH("modelcontextprotocol/servers","MCP servers")]}
+  ],
+  rel: ["prompt-router","litellm"]
+},
+{
+  id: "hybrid", cat: "workflow", name: "The hybrid stack", kind: "3 budgets", badge: ["From","$19"], mins: 1,
+  headline: "Pick the stack that matches how you use AI",
+  desc: "No hardware: $19–20/mo. Starter 3090: ≈ $25/mo. Serious 128 GB box: ≈ $25/mo plus the box.",
+  worth: "You want a plan, not 40 options.",
+  know: "If the $20 backup plan sits unused for a month, cancel it too.",
+  foot: "Recipes inside",
+  body: [
+    {t:"table", head:["Budget","Stack","Monthly"], rows:[
+      ["No hardware","Kimi/GLM in Claude Code + free tiers","$19–20"],
+      ["Starter","Used 3090 + Qwen3-Coder-30B + one $20 plan","≈ $25"],
+      ["Serious","128 GB box + gpt-oss-120b + $20 plan + batch API","≈ $25"]
+    ]}
+  ],
+  rel: ["calculator","honest"]
+},
+{
+  id: "honest", cat: "workflow", name: "When to pay full price", kind: "Honest check", badge: ["Tasks","10%"], mins: 1,
+  headline: "Local isn't a free lunch",
+  desc: "Multi-hour agent runs on big codebases, deadline work and day-one features still favour frontier plans.",
+  worth: "You want to avoid a downgrade you'll regret.",
+  know: "The goal is matching the tier to the task, not zero spend.",
+  foot: "Read before cancelling",
+  body: [
+    {t:"ul", items:["Very long agent runs on large codebases.","Deadline work where a wrong answer costs more than $200.","No space, noise budget or time to maintain a box.","You need newest features on day one."]}
+  ],
+  rel: ["hybrid"]
+},
+{
+  id: "mistakes", cat: "workflow", name: "Mistakes that cost me", kind: "7 lessons", badge: ["Lessons","7"], mins: 1,
+  headline: "So you skip them",
+  desc: "Buying TFLOPs instead of memory, 16 GB Macs, Q2 dense models, tiny context windows and more.",
+  worth: "You're about to buy hardware.",
+  know: "Unified memory can never be upgraded.",
+  foot: "List inside",
+  body: [
+    {t:"ol", items:[
+      "Buying for TFLOPs instead of memory and bandwidth.",
+      "A 16 GB machine with plans to upgrade later.",
+      "Q2 quants of dense models, then blaming local AI.",
+      "Leaving Ollama's small default context.",
+      "Two $200 plans when one $20 plan plus a cheap API was enough.",
+      "Client code sent to free endpoints that log prompts.",
+      "Not power-limiting GPUs."
+    ]}
+  ],
+  rel: ["fit","devices"]
+},
+{
+  id: "articles", cat: "workflow", name: "The articles", kind: "@starmexxx", badge: ["Views","13.5M"], mins: 1,
+  headline: "8 long reads this page is built from",
+  desc: "From the $2 NVIDIA box (4.3M views) to the 5-layer graph map. Each links to its card here.",
+  worth: "You want the full story behind a card.",
+  know: "New breakdowns go up on X first.",
+  foot: "May – Aug 2026",
+  body: [
+    {t:"table", head:["Date","Article","Views","Card"], linkCol: 3, rows:[
+      ["Aug 21","Every way to kill your $439/month AI bill with $19 of Kimi","432K","kimi"],
+      ["Aug 1","From prompt engineering to graph engineering","371K","layers"],
+      ["Jun 26","Every device that kills your $200/month AI bill","1.3M","devices"],
+      ["Jun 21","Miners farm AI tokens for near-free","1.1M","miners"],
+      ["Jun 16","One used GPU from eBay","1.4M","gpu3090"],
+      ["Jun 13","GMKtec EVO-X2 runs a 235B model","1.6M","evox2"],
+      ["Jun 2","$200/month to $3. One Apple box","3M","macmini"],
+      ["May 25","$200/month to $2. One NVIDIA box","4.3M","dgx"]
+    ]},
+    {t:"links", items:[["X","@starmexxx","https://x.com/starmexxx","Follow for new breakdowns"]]}
+  ],
+  rel: ["kimi","devices","layers"]
+}
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/~(.+?)~/g,'<code class="i">$1</code>');
+const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const money = n => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
+const save = c => c.now ? c.now - c.after : 0;
+const hasCode = c => c.body.some(b => b.t === "code" || b.t === "prompt");
+const badgeOf = c => c.cat === "subs" ? ["Save", Math.round(save(c) / c.now * 100) + "%"] : c.badge;
+
+function hl(code) {
+  return code.split("\n").map(line => {
+    const t = line.trimStart();
+    if (t.startsWith("#") || t.startsWith("//")) return '<span class="c">' + esc(line) + "</span>";
+    let rest = line, tail = "";
+    const ci = rest.search(/\s(#|\/\/)\s/);
+    if (ci > -1) { tail = rest.slice(ci); rest = rest.slice(0, ci); }
+    let out = esc(rest).replace(/(&quot;[^&]*?&quot;|'[^']*')/g, '<span class="s">$1</span>');
+    if (tail) out += '<span class="c">' + esc(tail) + "</span>";
+    return out;
+  }).join("\n");
+}
+
+/* ---------- cards ---------- */
+function headHTML(c) {
+  const [bs, bb] = badgeOf(c);
+  return `<div class="c-head"><div class="badge"><small>${esc(bs)}</small><b>${esc(bb)}</b></div>
+    <div class="c-name"><h3>${esc(c.name)}</h3><span>${esc(c.kind)}</span></div></div>`;
+}
+function cardHTML(c) {
+  return `<article class="card" data-id="${c.id}">
+    ${headHTML(c)}
+    <h4>${esc(c.headline)}</h4>
+    <p>${md(c.desc)}</p>
+    ${c.detail ? `<p>${md(c.detail)}</p>` : ""}
+    ${c.worth ? `<p class="worth"><b>Worth it if:</b> ${md(c.worth)}</p>` : ""}
+    ${c.know ? `<div class="know"><b>Know this:</b> ${md(c.know)}</div>` : ""}
+    <div class="c-foot">${esc(c.foot)}</div>
+    <button type="button" class="cta" data-open="${c.id}" aria-haspopup="dialog">Open full guide <span aria-hidden="true">→</span></button>
+  </article>`;
+}
+function renderStrip() {
+  const top = CARDS.filter(c => c.cat === "subs").sort((a,b) => save(b) - save(a)).slice(0, 8);
+  $("#strip").innerHTML = top.map(c => `<button type="button" class="s-card" data-open="${c.id}">
+    <span class="s-top"><b>${esc(c.name)}</b><span>−${money(save(c)).slice(1)}/mo</span></span>
+    <p>${esc(c.headline.split(":")[0].replace(/^.*→\s*/, "→ "))}</p></button>`).join("");
+  const subs = CARDS.filter(c => c.cat === "subs");
+  const now = subs.reduce((s,c) => s + c.now, 0), after = subs.reduce((s,c) => s + c.after, 0);
+  $("#p-now").textContent = money(now) + "/mo";
+  $("#p-after").textContent = money(after) + "/mo";
+  $("#eyebrow").textContent = `AI subscriptions · ${CARDS.length} guides · updated 28 November 2026`;
+}
+
+/* ---------- filters ---------- */
+let cat = "all", query = "", codeOnly = false, sortBy = "best";
+const index = Object.fromEntries(CARDS.map(c => [c.id, (c.name+" "+c.kind+" "+c.headline+" "+c.desc+" "+(c.detail||"")+" "+JSON.stringify(c.body)).toLowerCase()]));
+function renderChips() {
+  const counts = CARDS.reduce((m,c) => (m[c.cat] = (m[c.cat]||0)+1, m), {});
+  $("#chips").innerHTML = [["all","All",CARDS.length], ...Object.entries(CATS).map(([k,v]) => [k,v,counts[k]||0])]
+    .map(([k,v,n]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(v)} <span class="n">${n}</span></button>`).join("");
+  $("#hascode-n").textContent = CARDS.filter(hasCode).length;
+}
+function renderGrid() {
+  const q = query.trim().toLowerCase();
+  let list = CARDS.filter(c => (cat === "all" || c.cat === cat) && (!codeOnly || hasCode(c)) && (!q || q.split(/\s+/).every(w => index[c.id].includes(w))));
+  if (sortBy === "save") list = [...list].sort((a,b) => save(b) - save(a));
+  if (sortBy === "fast") list = [...list].sort((a,b) => a.mins - b.mins);
+  if (sortBy === "az") list = [...list].sort((a,b) => a.name.localeCompare(b.name));
+  $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">Nothing matches “${esc(query)}”. Try Ollama, 3090 or prompt.</div>`;
+  $("#showing").textContent = list.length === CARDS.length ? `Showing all ${CARDS.length}` : `Showing ${list.length} of ${CARDS.length}`;
+}
+
+/* ---------- widgets ---------- */
+const HW = [
+  {id:"none", label:"No hardware (APIs and plans only)", up:0},
+  {id:"3090", label:"Used RTX 3090 rig (≈ $1,200)", up:1200},
+  {id:"mini", label:"Mac mini M4 Pro 64 GB (≈ $2,000)", up:2000},
+  {id:"ryzen", label:"Ryzen AI Max+ 395 128 GB (≈ $2,000)", up:2000},
+  {id:"spark", label:"NVIDIA DGX Spark ($3,999)", up:3999}
+];
+function calcHTML() {
+  const subs = CARDS.filter(c => c.cat === "subs");
+  return `<div class="w">
+    <div class="w-cols">
+      <div class="w-col"><span class="w-k">You pay now</span>
+        ${subs.map((c,i) => `<label class="check" for="cs-${c.id}"><input type="checkbox" id="cs-${c.id}" data-id="${c.id}" ${i < 4 ? "checked" : ""}><span>${esc(c.name)}</span><span>$${c.now}</span></label>`).join("")}
+      </div>
+      <div class="w-col"><span class="w-k">Hardware you'd buy</span>
+        <select class="field" id="c-hw">${HW.map(h => `<option value="${h.id}" ${h.id==="ryzen"?"selected":""}>${esc(h.label)}</option>`).join("")}</select>
+        <label class="check" for="c-backup"><input type="checkbox" id="c-backup" checked><span>Keep one $20 backup plan</span><span>$20</span></label>
+        <p class="fine">"After" uses each card's replacement cost, including electricity for local models.</p>
+      </div>
+    </div>
+    <div class="outs" aria-live="polite">
+      <div><span class="w-k">Now</span><div class="v red" id="c-now"></div></div>
+      <div><span class="w-k">After</span><div class="v green" id="c-after"></div></div>
+      <div><span class="w-k">Saved / year</span><div class="v" id="c-year"></div></div>
+      <div><span class="w-k">Payback</span><div class="v" id="c-pay"></div></div>
+    </div>
+  </div>`;
+}
+function runCalc() {
+  if (!$("#c-hw")) return;
+  let now = 0, after = 0;
+  CARDS.filter(c => c.cat === "subs").forEach(c => { if ($("#cs-"+c.id).checked) { now += c.now; after += c.after; } });
+  if ($("#c-backup").checked && now > 0) after += 20;
+  const up = HW.find(h => h.id === $("#c-hw").value).up;
+  const s = now - after;
+  $("#c-now").textContent = money(now) + "/mo";
+  $("#c-after").textContent = money(after) + "/mo";
+  $("#c-year").textContent = money(s * 12);
+  $("#c-year").className = "v " + (s > 0 ? "green" : "red");
+  $("#c-pay").textContent = up === 0 ? "Instant" : s <= 0 ? "Never" : (up / s < 1 ? "< 1 mo" : (up / s).toFixed(1) + " mo");
+}
+const BOXES = [
+  ["3090","RTX 3090 (24 GB)",936,24],["2x3090","2× RTX 3090 (48 GB)",936,48],["5090","RTX 5090 (32 GB)",1792,32],
+  ["mini","Mac mini M4 Pro (64 GB)",273,48],["m4max","Mac Studio M4 Max (128 GB)",546,96],
+  ["ultra","Mac Studio M3 Ultra (512 GB)",819,448],["ryzen","Ryzen AI Max+ 395 (128 GB)",256,110],["spark","DGX Spark (128 GB)",273,115]
+];
+const MODELS = [
+  ["oss20","gpt-oss-20b",21,3.6,4.25],["q30","Qwen3-30B-A3B",30.5,3.3,0],["q32","Qwen3-32B (dense)",32.8,32.8,0],
+  ["l70","Llama 3.3 70B (dense)",70.6,70.6,0],["oss120","gpt-oss-120b",117,5.1,4.25],["air","GLM-4.5-Air",106,12,0],
+  ["q235","Qwen3-235B-A22B",235,22,0],["ds","DeepSeek V3 / R1",671,37,0]
+];
+function speedHTML() {
+  return `<div class="w">
+    <div class="w-cols">
+      <label class="w-col" for="sp-box"><span class="w-k">Box (usable GPU memory)</span><select class="field" id="sp-box">${BOXES.map(b => `<option value="${b[0]}" ${b[0]==="ryzen"?"selected":""}>${b[1]}</option>`).join("")}</select></label>
+      <label class="w-col" for="sp-model"><span class="w-k">Model</span><select class="field" id="sp-model">${MODELS.map(m => `<option value="${m[0]}" ${m[0]==="q235"?"selected":""}>${m[1]}</option>`).join("")}</select></label>
+    </div>
+    <label class="w-col" for="sp-q"><span class="w-k">Quantization</span>
+      <select class="field" id="sp-q"><option value="3.5">Q3 (≈ 3.5 bits)</option><option value="4.8" selected>Q4_K_M (≈ 4.8 bits)</option><option value="6.6">Q6 (≈ 6.6 bits)</option><option value="8.5">Q8 (≈ 8.5 bits)</option></select>
+    </label>
+    <div class="outs">
+      <div><span class="w-k">Speed ≈</span><div class="v" id="sp-tps"></div></div>
+      <div><span class="w-k">Memory needed</span><div class="v" id="sp-need"></div></div>
+      <div style="grid-column: span 2"><span class="w-k">Verdict</span><div class="v" id="sp-verdict" style="font-size:20px"></div></div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="sp-bar"></i></div>
+    <p class="fine">Rough ceiling: 0.5 × bandwidth ÷ (active params × bits ÷ 8 + 1.5 GB). Usually within ±30% of real llama.cpp / MLX numbers.</p>
+  </div>`;
+}
+function runSpeed() {
+  if (!$("#sp-box")) return;
+  const b = BOXES.find(x => x[0] === $("#sp-box").value);
+  const m = MODELS.find(x => x[0] === $("#sp-model").value);
+  const bits = m[4] || +$("#sp-q").value;
+  $("#sp-q").disabled = !!m[4];
+  const need = m[2] * bits / 8 * 1.15;
+  const tps = 0.5 * b[2] / (m[3] * bits / 8 + 1.5);
+  const fits = need <= b[3];
+  $("#sp-tps").textContent = fits ? Math.round(tps) + " tok/s" : "—";
+  $("#sp-need").textContent = Math.round(need) + " / " + b[3] + " GB";
+  $("#sp-verdict").textContent = !fits ? "Won't fit. Pick a smaller quant or model." : tps >= 25 ? "Faster than you read" : tps >= 8 ? "Usable for chat" : "Slow, batch jobs only";
+  $("#sp-verdict").className = "v " + (!fits ? "red" : tps >= 8 ? "green" : "");
+  $("#sp-bar").style.width = Math.min(100, need / b[3] * 100) + "%";
+  $("#sp-bar").className = fits ? "" : "bad";
+}
+
+/* ---------- sheet ---------- */
+function codeBox(label, text, isPrompt) {
+  return `<div class="code"><div class="code-h${isPrompt ? " prompt" : ""}"><span>${esc(label)}</span><button type="button" class="copy">Copy</button></div><pre${isPrompt ? ' class="wrap-pre"' : ""}><code>${isPrompt ? esc(text) : hl(text)}</code></pre></div>`;
+}
+function blockHTML(b) {
+  switch (b.t) {
+    case "p": return `<p>${md(b.x)}</p>`;
+    case "h": return `<h5>${esc(b.x)}</h5>`;
+    case "ul": return `<ul>${b.items.map(i => `<li>${md(i)}</li>`).join("")}</ul>`;
+    case "ol": return `<ol>${b.items.map(i => `<li>${md(i)}</li>`).join("")}</ol>`;
+    case "note": return `<div class="know">${md(b.x)}</div>`;
+    case "stats": return `<div class="stats">${b.items.map(([k,v]) => `<div><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join("")}</div>`;
+    case "table": return `<div class="tbl"><table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+      b.rows.map(r => `<tr>${r.map((c,i) => `<td>${i === b.linkCol ? `<button type="button" class="related-link close" data-open="${esc(c)}">Open</button>` : md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    case "code": return codeBox(b.lang, b.x, false);
+    case "prompt": {
+      const src = b.ref ? byId[b.ref].body.find(x => x.t === "prompt").x : b.x;
+      return codeBox("Prompt · copy and paste", src, true);
+    }
+    case "widget": return b.w === "calc" ? calcHTML() : speedHTML();
+    case "links": return `<div class="links">${b.items.map(([k,t,u,n]) => `<a href="${esc(u)}" target="_blank" rel="noopener"><span class="lk">${esc(k)}</span><span class="lt"><b>${esc(t)}</b><span>${esc(n || u.replace(/^https?:\/\//,""))}</span></span><span class="la" aria-hidden="true">↗</span></a>`).join("")}</div>`;
+  }
+  return "";
+}
+const sheet = $("#sheet");
+function openCard(id) {
+  const c = byId[id]; if (!c) return;
+  $("#sh-head").innerHTML = headHTML(c) + `<button type="button" class="close" id="sh-close">Close ✕</button>`;
+  const intro = [
+    c.cat === "subs" ? {t:"stats", items:[["Now", money(c.now)+"/mo"],["After", "≈ "+money(c.after)+"/mo"],["Saved / year", money(save(c)*12)],["Setup", c.mins+" min"]]} : null
+  ].filter(Boolean);
+  const hasStats = c.body.some(b => b.t === "stats");
+  $("#sh-body").innerHTML =
+    `<h2 class="sh-title" id="sh-title">${esc(c.headline)}</h2><p class="sh-lede">${md(c.desc)}</p>` +
+    (hasStats ? "" : intro.map(blockHTML).join("")) +
+    (c.worth || c.know ? `<div class="know">${c.worth ? `<p class="worth" style="margin:0 0 6px"><b>Worth it if:</b> ${md(c.worth)}</p>` : ""}${c.know ? `<b>Know this:</b> ${md(c.know)}` : ""}</div>` : "") +
+    c.body.map(blockHTML).join("") +
+    (c.rel && c.rel.length ? `<h5>Related</h5><div class="related">${c.rel.filter(r => byId[r]).map(r => `<button type="button" data-open="${r}">${esc(byId[r].name)}</button>`).join("")}</div>` : "");
+  sheet.scrollTop = 0;
+  if (!sheet.open) sheet.showModal();
+  $("#sh-close").focus();
+  runCalc(); runSpeed();
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+}
+function closeCard() { if (sheet.open) sheet.close(); }
+sheet.addEventListener("close", () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); });
+sheet.addEventListener("click", e => { if (e.target === sheet) closeCard(); });
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  if (e.target.closest("#sh-close")) { closeCard(); return; }
+  const chip = e.target.closest(".chip");
+  if (chip) { cat = chip.dataset.cat; renderChips(); renderGrid(); return; }
+  const go = e.target.closest("[data-cat-go]");
+  if (go) { cat = go.dataset.catGo; renderChips(); renderGrid(); $(".filters").scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  if (e.target.closest("[data-reset]")) { cat = "all"; query = ""; codeOnly = false; $("#q").value = ""; $("#hascode").setAttribute("aria-pressed","false"); renderChips(); renderGrid(); window.scrollTo({top: 0, behavior: "smooth"}); return; }
+  const cp = e.target.closest(".copy");
+  if (cp) {
+    const pre = cp.closest(".code").querySelector("pre");
+    const done = ok => { cp.textContent = ok ? "Copied" : "Selected"; setTimeout(() => cp.textContent = "Copy", 1400); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false); };
+    try { navigator.clipboard.writeText(pre.innerText).then(() => done(true), fallback); } catch (_) { fallback(); }
+    return;
+  }
+  const op = e.target.closest("[data-open]");
+  if (op) { openCard(op.dataset.open); return; }
+  const card = e.target.closest(".card");
+  if (card && !e.target.closest("a")) openCard(card.dataset.id);
+});
+$("#hascode").addEventListener("click", e => { codeOnly = !codeOnly; e.currentTarget.setAttribute("aria-pressed", String(codeOnly)); renderGrid(); });
+$("#sort").addEventListener("change", e => { sortBy = e.target.value; renderGrid(); });
+$("#q").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+sheet.addEventListener("input", () => { runCalc(); runSpeed(); });
+sheet.addEventListener("change", () => { runCalc(); runSpeed(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !sheet.open && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#q").focus(); }
+});
+
+/* theme toggle */
+$("#theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  const next = cur === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("kb-theme", next); } catch (_) {}
+});
+try { const t = localStorage.getItem("kb-theme"); if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+
+function fromHash() { const id = location.hash.slice(1); if (byId[id]) openCard(id); else closeCard(); }
+window.addEventListener("hashchange", fromHash);
+
+renderStrip();
+renderChips();
+renderGrid();
+fromHash();
+</script>
