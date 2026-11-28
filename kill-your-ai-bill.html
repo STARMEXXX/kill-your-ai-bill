@@ -149,6 +149,16 @@ svg { display: block; }
 .c-foot { font: 14px var(--mono); color: var(--muted); }
 .cta { align-self: flex-start; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: 15.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
 .cta:hover { filter: brightness(1.08); }
+.c-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.x-link { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); border-radius: 999px; padding: 11px 16px; font-weight: 500; font-size: 15px; text-decoration: none; color: var(--fg); white-space: nowrap; }
+.x-link:hover { border-color: var(--fg); }
+.tbl .x-link { padding: 5px 12px; font-size: 13.5px; }
+.art-banner { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--promo-bg); color: var(--promo-fg); text-decoration: none; }
+.art-banner .ab-ic { width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--promo-fg) 10%, transparent); display: grid; place-items: center; }
+.art-banner small { display: block; font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .65; }
+.art-banner b { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+.art-banner .ab-go { font-weight: 600; white-space: nowrap; }
+@media (max-width: 560px) { .art-banner { grid-template-columns: auto minmax(0,1fr); } .art-banner .ab-go { grid-column: 2; } }
 .empty { grid-column: 1 / -1; text-align: center; padding: 60px 0; color: var(--muted); font-family: var(--mono); }
 
 /* sheet */
@@ -344,6 +354,20 @@ const CATS = {
   workflow: "Workflow & money"
 };
 const GH = (repo, note) => ["GitHub", repo, "https://github.com/" + repo, note];
+
+/* Original articles on X, keyed by the card they belong to */
+const X = id => "https://x.com/starmexxx/status/" + id;
+const ARTICLES = [
+  {card:"kimi",     date:"Aug 21", views:"432K", title:"Every way to kill your $439/month AI bill with $19 of Kimi", url:""},
+  {card:"layers",   date:"Aug 1",  views:"371K", title:"From prompt engineering to graph engineering: the full 5-layer map", url:""},
+  {card:"devices",  date:"Jun 26", views:"1.3M", title:"Every device that kills your $200/month AI bill. All in one article", url:X("2070482661110321540")},
+  {card:"miners",   date:"Jun 21", views:"1.1M", title:"Miners farm AI tokens for near-free. OpenAI and Claude sell them to you for $200/month", url:X("2068704676199997759")},
+  {card:"gpu3090",  date:"Jun 16", views:"1.4M", title:"One used GPU from eBay. My $200/month AI bill is gone", url:X("2066774915710112064")},
+  {card:"evox2",    date:"Jun 13", views:"1.6M", title:"GMKtec EVO-X2 runs a 235B model. Same tier as the top OpenAI and Claude plans", url:X("2065859150140072261")},
+  {card:"macmini",  date:"Jun 2",  views:"3M",   title:"How I went from $200/month to $3. One Apple box", url:X("2061671111847280814")},
+  {card:"dgx",      date:"May 25", views:"4.3M", title:"How I went from $200/month to $2. One NVIDIA box", url:X("2058931770586767457")}
+];
+const ART = Object.fromEntries(ARTICLES.filter(a => a.url).map(a => [a.card, a]));
 
 /*
   Card fields:
@@ -1393,16 +1417,7 @@ app = g.compile()`},
   know: "New breakdowns go up on X first.",
   foot: "May – Aug 2026",
   body: [
-    {t:"table", head:["Date","Article","Views","Card"], linkCol: 3, rows:[
-      ["Aug 21","Every way to kill your $439/month AI bill with $19 of Kimi","432K","kimi"],
-      ["Aug 1","From prompt engineering to graph engineering","371K","layers"],
-      ["Jun 26","Every device that kills your $200/month AI bill","1.3M","devices"],
-      ["Jun 21","Miners farm AI tokens for near-free","1.1M","miners"],
-      ["Jun 16","One used GPU from eBay","1.4M","gpu3090"],
-      ["Jun 13","GMKtec EVO-X2 runs a 235B model","1.6M","evox2"],
-      ["Jun 2","$200/month to $3. One Apple box","3M","macmini"],
-      ["May 25","$200/month to $2. One NVIDIA box","4.3M","dgx"]
-    ]},
+    {t:"articles"},
     {t:"links", items:[["X","@starmexxx","https://x.com/starmexxx","Follow for new breakdowns"]]}
   ],
   rel: ["kimi","devices","layers"]
@@ -1432,6 +1447,14 @@ function hl(code) {
   }).join("\n");
 }
 
+const XICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>';
+function articleBanner(a) {
+  return `<a class="art-banner" href="${a.url}" target="_blank" rel="noopener">
+    <span class="ab-ic">${XICON}</span>
+    <span class="ab-t"><small>Original article · ${esc(a.date)} · ${esc(a.views)} views</small><b>${esc(a.title)}</b></span>
+    <span class="ab-go">Read on X ↗</span></a>`;
+}
+
 /* ---------- cards ---------- */
 function headHTML(c) {
   const [bs, bb] = badgeOf(c);
@@ -1447,7 +1470,10 @@ function cardHTML(c) {
     ${c.worth ? `<p class="worth"><b>Worth it if:</b> ${md(c.worth)}</p>` : ""}
     ${c.know ? `<div class="know"><b>Know this:</b> ${md(c.know)}</div>` : ""}
     <div class="c-foot">${esc(c.foot)}</div>
-    <button type="button" class="cta" data-open="${c.id}" aria-haspopup="dialog">Open full guide <span aria-hidden="true">→</span></button>
+    <div class="c-actions">
+      <button type="button" class="cta" data-open="${c.id}" aria-haspopup="dialog">Open full guide <span aria-hidden="true">→</span></button>
+      ${ART[c.id] ? `<a class="x-link" href="${ART[c.id].url}" target="_blank" rel="noopener">${XICON}Read on X</a>` : ""}
+    </div>
   </article>`;
 }
 function renderStrip() {
@@ -1588,6 +1614,8 @@ function blockHTML(b) {
       return codeBox("Prompt · copy and paste", src, true);
     }
     case "widget": return b.w === "calc" ? calcHTML() : speedHTML();
+    case "articles": return `<div class="tbl"><table><thead><tr><th>Date</th><th>Article</th><th>Views</th><th>Guide</th><th>X</th></tr></thead><tbody>${
+      ARTICLES.map(a => `<tr><td>${esc(a.date)}</td><td>${esc(a.title)}</td><td>${esc(a.views)}</td><td><button type="button" class="close" data-open="${a.card}">Open</button></td><td>${a.url ? `<a class="x-link" href="${a.url}" target="_blank" rel="noopener">${XICON}Read</a>` : `<a class="x-link" href="https://x.com/starmexxx" target="_blank" rel="noopener">Profile</a>`}</td></tr>`).join("")}</tbody></table></div>`;
     case "links": return `<div class="links">${b.items.map(([k,t,u,n]) => `<a href="${esc(u)}" target="_blank" rel="noopener"><span class="lk">${esc(k)}</span><span class="lt"><b>${esc(t)}</b><span>${esc(n || u.replace(/^https?:\/\//,""))}</span></span><span class="la" aria-hidden="true">↗</span></a>`).join("")}</div>`;
   }
   return "";
@@ -1602,6 +1630,7 @@ function openCard(id) {
   const hasStats = c.body.some(b => b.t === "stats");
   $("#sh-body").innerHTML =
     `<h2 class="sh-title" id="sh-title">${esc(c.headline)}</h2><p class="sh-lede">${md(c.desc)}</p>` +
+    (ART[c.id] ? articleBanner(ART[c.id]) : "") +
     (hasStats ? "" : intro.map(blockHTML).join("")) +
     (c.worth || c.know ? `<div class="know">${c.worth ? `<p class="worth" style="margin:0 0 6px"><b>Worth it if:</b> ${md(c.worth)}</p>` : ""}${c.know ? `<b>Know this:</b> ${md(c.know)}` : ""}</div>` : "") +
     c.body.map(blockHTML).join("") +
